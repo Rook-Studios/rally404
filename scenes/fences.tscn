@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3 uid="uid://6c4nhout3ctb"]
+
+[ext_resource type="PackedScene" uid="uid://b5fox2ellnc3c" path="res://assets/fence.glb" id="1_3qw6k"]
+
+[node name="fences" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.119602, 1.90735e-06, -0.101768)
+
+[node name="fence" parent="." instance=ExtResource("1_3qw6k")]
+transform = Transform3D(3.69095, -0.107504, -0.657924, 0.0793768, 4.99884, -0.0141492, 0.658076, -1.28057e-08, 3.69181, 0, 0, 0)
+
+[node name="fence2" parent="." instance=ExtResource("1_3qw6k")]
+transform = Transform3D(3.73895, 0.26237, -0.209849, -0.197012, 4.99309, 0.00133667, 0.209629, 0.0129226, 3.74412, 16.6173, 0, 1.19257)
+
+[node name="fence3" parent="." instance=ExtResource("1_3qw6k")]
+transform = Transform3D(3.89443, -0.108653, 0.852632, 0.0846686, 5.49873, -0.0141492, -0.908966, 0.0466746, 3.65176, 32.0628, 2.04305, 0)
+
+[node name="fence4" parent="." instance=ExtResource("1_3qw6k")]
+transform = Transform3D(-3.74713, 0.109362, -0.132012, 0.0793767, 5.1988, -0.0150925, 0.123435, -0.0232379, -3.99779, 59.825, 2.26658, -4.22658)

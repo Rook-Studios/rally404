@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://dxdt0meijcv44"]
+
+[ext_resource type="PackedScene" uid="uid://0o3kx6yo1lvi" path="res://assets/cc-balloons.glb" id="1_111f5"]
+
+[node name="cc-balloons" instance=ExtResource("1_111f5")]

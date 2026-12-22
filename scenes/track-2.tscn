@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://4vrdxwxdussl"]
+
+[ext_resource type="PackedScene" uid="uid://cs6n8ewtgqk5k" path="res://assets/track-2.glb" id="1_mj8s3"]
+
+[node name="track-2" instance=ExtResource("1_mj8s3")]
+
+[node name="StaticBody3D" parent="inside_plain" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0205898, -9.53674e-07, -0.0257893)

@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://bji7l57mg82sd"]
+
+[ext_resource type="PackedScene" uid="uid://dvp3mmwhn05mh" path="res://assets/test assets/track-1a.glb" id="1_gqbb2"]
+
+[node name="track-1a" instance=ExtResource("1_gqbb2")]

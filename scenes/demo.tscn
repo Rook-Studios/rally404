@@ -1,0 +1,35 @@
+[gd_scene load_steps=4 format=3 uid="uid://1vhnwhip5hkj"]
+
+[ext_resource type="Script" path="res://scripts/demo.gd" id="1_5j7d4"]
+[ext_resource type="Texture2D" uid="uid://bu10gdfigx8ph" path="res://resources/logo-border.png" id="2_0cugx"]
+[ext_resource type="VideoStream" path="res://assets/track1demo.ogv" id="2_rgyfb"]
+
+[node name="demo" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5j7d4")
+
+[node name="Video" type="VideoStreamPlayer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("2_rgyfb")
+autoplay = true
+loop = true
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 22.0
+offset_top = -57.0
+offset_right = 865.0
+offset_bottom = 455.0
+rotation = 0.0732653
+scale = Vector2(1.05186, 1.04039)
+texture = ExtResource("2_0cugx")

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dspa523ybpk1u"]
+
+[ext_resource type="PackedScene" uid="uid://cd3ibqut5rhou" path="res://assets/cc-fence.glb" id="1_yt81i"]
+
+[node name="cc-fence" instance=ExtResource("1_yt81i")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)

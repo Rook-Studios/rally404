@@ -1,0 +1,38 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://bcs3akaua2m3r"
+path.s3tc="res://.godot/imported/sm-bench_sm-logs.png-dd7f4b174a066879d0064623da7fdccc.s3tc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "e26a19a330d4e2983f289a1a0ce30a28"
+}
+
+[deps]
+
+source_file="res://assets/sm-bench_sm-logs.png"
+dest_files=["res://.godot/imported/sm-bench_sm-logs.png-dd7f4b174a066879d0064623da7fdccc.s3tc.ctex"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=0

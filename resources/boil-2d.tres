@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://bg1wompa6s6em"]
+
+[ext_resource type="Shader" path="res://resources/boil-2d.gdshader" id="1_s7jux"]
+
+[resource]
+shader = ExtResource("1_s7jux")
+shader_parameter/time_speed = 4.0
+shader_parameter/distortion_amount = 0.6
+shader_parameter/chop_frequency = 0.65

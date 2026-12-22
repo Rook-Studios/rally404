@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://k84vhr0ww8di"]
+
+[ext_resource type="Shader" path="res://resources/crunchy.gdshader" id="1_r0sl8"]
+
+[resource]
+shader = ExtResource("1_r0sl8")
+shader_parameter/pixel_size = 1.0
+shader_parameter/color_steps = 10.0
+shader_parameter/dithering_enabled = true

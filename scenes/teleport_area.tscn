@@ -1,0 +1,37 @@
+[gd_scene load_steps=4 format=3 uid="uid://dqrjwr0vovdx5"]
+
+[ext_resource type="Script" path="res://scripts/teleport_area.gd" id="1_c6dfb"]
+[ext_resource type="Texture2D" uid="uid://d1u22hnxvcsts" path="res://assets/test assets/test-shadow.png" id="2_lherm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3aaje"]
+size = Vector3(3, 1.58209, 1)
+
+[node name="teleport_area" type="Area3D"]
+transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 30, 0, 0, 0)
+script = ExtResource("1_c6dfb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.999999, 0, 0, 0, 0.999999, 0, 0, 0, 0.999999, 6.35783e-07, 0.0977476, 0)
+shape = SubResource("BoxShape3D_3aaje")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(3.21031, 0, 0, 0, 1.47311, 0, 0, 0, 1, 0, 0.0666666, 0.685632)
+texture = ExtResource("2_lherm")
+
+[node name="Sprite3D2" type="Sprite3D" parent="."]
+transform = Transform3D(3.21031, 0, 0, 0, 1.47311, 0, 0, 0, 1, 0, 0.0666666, 0.596792)
+texture = ExtResource("2_lherm")
+
+[node name="Sprite3D3" type="Sprite3D" parent="."]
+transform = Transform3D(3.21031, 0, 0, 0, 1.47311, 0, 0, 0, 0.999999, 0, 0.0666666, 0.425068)
+texture = ExtResource("2_lherm")
+
+[node name="Sprite3D4" type="Sprite3D" parent="."]
+transform = Transform3D(3.21031, 0, 0, 0, 1.47311, 0, 0, 0, 0.999999, 0, 0.0666666, 0.29106)
+texture = ExtResource("2_lherm")
+
+[node name="Sprite3D5" type="Sprite3D" parent="."]
+transform = Transform3D(3.21031, 0, 0, 0, 1.47311, 0, 0, 0, 0.999999, 0, 0.0666666, 0.143908)
+texture = ExtResource("2_lherm")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

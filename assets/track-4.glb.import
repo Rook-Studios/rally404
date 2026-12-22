@@ -1,0 +1,178 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://cjhcqdqq4lsjh"
+path="res://.godot/imported/track-4.glb-3f293898af3dcb425073be2bbdc524f3.scn"
+
+[deps]
+
+source_file="res://assets/track-4.glb"
+dest_files=["res://.godot/imported/track-4.glb-3f293898af3dcb425073be2bbdc524f3.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+_subresources={
+"nodes": {
+"PATH:cloud_jump": {
+"generate/physics": true,
+"physics/layer": 2
+},
+"PATH:cloud_jump_001": {
+"generate/physics": true,
+"physics/layer": 2
+},
+"PATH:cloud_jump_002": {
+"generate/physics": true,
+"physics/layer": 2
+},
+"PATH:cloud_jump_003": {
+"generate/physics": true,
+"physics/layer": 2
+},
+"PATH:cloud_jump_004": {
+"generate/physics": true,
+"physics/layer": 2,
+"physics/physics_material_override": Resource("res://resources/slippy.tres")
+},
+"PATH:cloud_road": {
+"generate/physics": true,
+"physics/layer": 2
+},
+"PATH:cloud_road_001": {
+"generate/physics": true,
+"physics/layer": 2
+},
+"PATH:cloud_road_002": {
+"generate/physics": true,
+"physics/layer": 2
+},
+"PATH:cloud_road_003": {
+"generate/physics": true,
+"physics/layer": 2
+},
+"PATH:cloud_road_004": {
+"generate/physics": true,
+"physics/layer": 2
+},
+"PATH:cloud_road_005": {
+"generate/physics": true,
+"physics/layer": 2
+},
+"PATH:cloud_road_006": {
+"generate/physics": true,
+"physics/layer": 2
+},
+"PATH:cloud_road_007": {
+"generate/physics": true,
+"physics/layer": 2,
+"physics/physics_material_override": Resource("res://resources/slippy.tres")
+},
+"PATH:cloud_road_008": {
+"generate/physics": true,
+"physics/layer": 2,
+"physics/physics_material_override": Resource("res://resources/slippy.tres")
+},
+"PATH:cloud_road_009": {
+"generate/physics": true,
+"physics/layer": 2
+},
+"PATH:cloud_road_010": {
+"generate/physics": true,
+"physics/layer": 2
+},
+"PATH:cloud_road_011": {
+"generate/physics": true,
+"physics/layer": 2
+},
+"PATH:cloud_road_012": {
+"generate/physics": true,
+"physics/layer": 2
+},
+"PATH:cloud_road_013": {
+"generate/physics": true,
+"physics/layer": 2
+},
+"PATH:cloud_road_014": {
+"generate/physics": true,
+"physics/layer": 2
+},
+"PATH:cloud_road_015": {
+"generate/physics": true,
+"physics/layer": 2
+},
+"PATH:cloud_road_016": {
+"generate/physics": true,
+"physics/layer": 2
+},
+"PATH:cloud_road_017": {
+"generate/physics": true,
+"physics/layer": 2
+},
+"PATH:cloud_road_018": {
+"generate/physics": true,
+"physics/layer": 2
+},
+"PATH:cloud_road_019": {
+"generate/physics": true,
+"physics/layer": 2
+},
+"PATH:cloud_road_020": {
+"generate/physics": true,
+"physics/layer": 2
+},
+"PATH:hall_roof_a": {
+"generate/physics": true,
+"physics/layer": 2,
+"physics/physics_material_override": Resource("res://resources/slippy.tres")
+},
+"PATH:road_main": {
+"generate/physics": true,
+"physics/layer": 2,
+"physics/physics_material_override": null
+},
+"PATH:road_side": {
+"generate/physics": true,
+"physics/layer": 2
+},
+"PATH:tent": {
+"generate/physics": true,
+"physics/layer": 2,
+"physics/physics_material_override": Resource("res://resources/slippy.tres")
+},
+"PATH:tent_cannon": {
+"generate/physics": true,
+"physics/layer": 2
+},
+"PATH:tent_clouds": {
+"generate/physics": true,
+"physics/layer": 2
+},
+"PATH:tent_poles": {
+"generate/physics": true,
+"physics/layer": 2,
+"physics/physics_material_override": Resource("res://resources/slippy.tres")
+}
+}
+}
+gltf/naming_version=1
+gltf/embedded_image_handling=1

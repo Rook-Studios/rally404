@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://chnraev8got2t"]
+
+[ext_resource type="Script" path="res://scripts/death_plane.gd" id="1_772ox"]
+[ext_resource type="Texture2D" uid="uid://c0t6vjuqe1bot" path="res://assets/test assets/icon.svg" id="2_wt3ae"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x17b6"]
+
+[node name="death-plane" type="Area3D"]
+transform = Transform3D(2360.37, 0, 0, 0, 68.806, 0, 0, 0, 1585.79, 0, 0, 0)
+script = ExtResource("1_772ox")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_x17b6")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(0.8, 0, 0, 0, -3.49691e-08, 0.8, 0, -0.8, -3.49691e-08, 0, 0.144389, 0)
+visible = false
+modulate = Color(1, 0.18, 0.18, 0.411765)
+texture = ExtResource("2_wt3ae")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

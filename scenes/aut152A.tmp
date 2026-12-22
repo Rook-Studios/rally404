@@ -1,0 +1,1397 @@
+[gd_scene load_steps=38 format=3 uid="uid://5b2h8dniqsva"]
+
+[ext_resource type="Script" path="res://scripts/autumn_forest_flyover.gd" id="1_m6068"]
+[ext_resource type="PackedScene" uid="uid://4vrdxwxdussl" path="res://scenes/track-2.tscn" id="1_r65x5"]
+[ext_resource type="Material" uid="uid://dg8iur3y25ao8" path="res://resources/water.tres" id="2_sowue"]
+[ext_resource type="Material" uid="uid://bx2sul5yitwve" path="res://resources/sky.tres" id="3_xxg1h"]
+[ext_resource type="Material" uid="uid://crbnlgh5kuwl" path="res://resources/leaf_storm_orange.tres" id="4_cb8o4"]
+[ext_resource type="PackedScene" uid="uid://b6ouqhocl7b30" path="res://scenes/tree.tscn" id="5_p1l7p"]
+[ext_resource type="PackedScene" uid="uid://dkep5bkxxjh7w" path="res://scenes/tree-s.tscn" id="6_haga8"]
+[ext_resource type="Material" uid="uid://d2gb6r783fxw4" path="res://resources/glitch-t.tres" id="7_ijtpi"]
+[ext_resource type="PackedScene" uid="uid://cjrp2mvo0awy" path="res://scenes/boost_pad.tscn" id="8_wlkm6"]
+[ext_resource type="PackedScene" uid="uid://bm6s3h2f5y5bq" path="res://scenes/leaf_pile.tscn" id="9_j6a8k"]
+[ext_resource type="PackedScene" uid="uid://biemjeeoqdko3" path="res://scenes/rock.tscn" id="10_xa70q"]
+[ext_resource type="Material" uid="uid://bn0ol4yi1akrh" path="res://resources/glitch-r.tres" id="11_03xxb"]
+[ext_resource type="PackedScene" uid="uid://du568yojv8uef" path="res://scenes/fence.tscn" id="12_ce315"]
+[ext_resource type="Material" uid="uid://c5kxytrylsbrk" path="res://resources/glitch-f.tres" id="13_fyffl"]
+[ext_resource type="PackedScene" uid="uid://661cyp4lh3cu" path="res://scenes/pole_left.tscn" id="14_7xslu"]
+[ext_resource type="Script" path="res://scripts/tree_s.gd" id="15_ytmcw"]
+[ext_resource type="PackedScene" uid="uid://gig88m8rowsy" path="res://scenes/pole_right.tscn" id="16_acgp0"]
+[ext_resource type="Script" path="res://scripts/pole_right.gd" id="17_dla5c"]
+[ext_resource type="PackedScene" uid="uid://kw2xm3uo0rjd" path="res://scenes/leaf_storm.tscn" id="18_qnmm2"]
+[ext_resource type="Script" path="res://scripts/obstacle_spawner.gd" id="19_fxr6g"]
+[ext_resource type="Script" path="res://scripts/pole_left.gd" id="20_hwxeq"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_q1ajs"]
+
+[sub_resource type="Sky" id="Sky_4gg28"]
+sky_material = ExtResource("3_xxg1h")
+radiance_size = 0
+
+[sub_resource type="Environment" id="Environment_ekvjn"]
+background_mode = 2
+sky = SubResource("Sky_4gg28")
+ambient_light_source = 3
+glow_intensity = 0.0
+glow_hdr_threshold = 1.08
+adjustment_enabled = true
+adjustment_saturation = 1.1
+
+[sub_resource type="Animation" id="Animation_twj6u"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:environment:background_energy_multiplier")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:environment:adjustment_saturation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.1]
+}
+
+[sub_resource type="Animation" id="Animation_tw8bj"]
+resource_name = "evening"
+length = 10.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:environment:background_energy_multiplier")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.66]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:environment:adjustment_saturation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.1, 1.3]
+}
+
+[sub_resource type="Animation" id="Animation_45wof"]
+resource_name = "night"
+length = 10.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:environment:background_energy_multiplier")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.66, 0.33]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:environment:adjustment_saturation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_y8nu2"]
+_data = {
+"RESET": SubResource("Animation_twj6u"),
+"evening": SubResource("Animation_tw8bj"),
+"night": SubResource("Animation_45wof")
+}
+
+[sub_resource type="Animation" id="Animation_1afsm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:light_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:light_energy")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.8]
+}
+
+[sub_resource type="Animation" id="Animation_pl3i6"]
+resource_name = "evening"
+length = 10.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:light_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.52, 0.180267, 0.104, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:light_energy")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.9]
+}
+
+[sub_resource type="Animation" id="Animation_fh5p4"]
+resource_name = "night"
+length = 10.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:light_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.521569, 0.180392, 0.105882, 1), Color(0.44, 0.1056, 0.33968, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:light_energy")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.9, 0.8]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bpkwx"]
+_data = {
+"RESET": SubResource("Animation_1afsm"),
+"evening": SubResource("Animation_pl3i6"),
+"night": SubResource("Animation_fh5p4")
+}
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sxje7"]
+lifetime_randomness = 0.9
+emission_shape = 3
+emission_box_extents = Vector3(512, 200, 350)
+direction = Vector3(0, 1, 0)
+spread = 106.702
+initial_velocity_min = 20.0
+initial_velocity_max = 30.0
+angular_velocity_min = 2.0
+angular_velocity_max = 5.0
+gravity = Vector3(0.5, -40, -1)
+linear_accel_min = -1.0
+linear_accel_max = 1.0
+radial_accel_min = 29.41
+radial_accel_max = 29.41
+scale_min = 8.5
+scale_max = 11.5
+
+[sub_resource type="QuadMesh" id="QuadMesh_htimx"]
+material = ExtResource("4_cb8o4")
+size = Vector2(10, 10)
+
+[sub_resource type="Animation" id="Animation_ug5j0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_u8m70"]
+resource_name = "spin"
+length = 20.0
+loop_mode = 1
+step = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 20),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 6.28319, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7w4d1"]
+_data = {
+"RESET": SubResource("Animation_ug5j0"),
+"spin": SubResource("Animation_u8m70")
+}
+
+[node name="autumn_forest" type="Node3D"]
+process_mode = 3
+script = ExtResource("1_m6068")
+
+[node name="level" type="Node3D" parent="."]
+transform = Transform3D(80, 0, 0, 0, 80, 0, 0, 0, 80, 0, 0, 0)
+
+[node name="track-2" parent="level" instance=ExtResource("1_r65x5")]
+
+[node name="@MeshInstance3D@19661" type="MeshInstance3D" parent="level/track-2"]
+transform = Transform3D(30, 0, 0, 0, 1, 0, 0, 0, 30, 0, -0.2, 0)
+mesh = SubResource("PlaneMesh_q1ajs")
+skeleton = NodePath("")
+surface_material_override/0 = ExtResource("2_sowue")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="level"]
+environment = SubResource("Environment_ekvjn")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="level/WorldEnvironment"]
+libraries = {
+"": SubResource("AnimationLibrary_y8nu2")
+}
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="level"]
+transform = Transform3D(0.0125, 0, 0, 0, 0.00562935, 0.0111607, 0, -0.0111607, 0.00562935, 0, 1.18864, 0)
+light_energy = 0.8
+light_angular_distance = 0.5
+shadow_enabled = true
+shadow_opacity = 0.66
+directional_shadow_max_distance = 400.0
+directional_shadow_pancake_size = 400.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="level/DirectionalLight3D"]
+libraries = {
+"": SubResource("AnimationLibrary_bpkwx")
+}
+
+[node name="particles" type="Node3D" parent="level"]
+transform = Transform3D(0.0125, 0, 0, 0, 0.0125, 0, 0, 0, 0.0125, 0, 0, 0)
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="level/particles"]
+process_mode = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 498.478, 27.0331, -2.13271)
+visible = false
+amount = 1024
+lifetime = 8.0
+speed_scale = 0.8
+randomness = 0.35
+fixed_fps = 0
+visibility_aabb = AABB(-4, -4, -4, 8000, 8000, 8000)
+process_material = SubResource("ParticleProcessMaterial_sxje7")
+draw_pass_1 = SubResource("QuadMesh_htimx")
+
+[node name="trees" type="Node3D" parent="level"]
+transform = Transform3D(0.0125, 0, 0, 0, 0.0125, 0, 0, 0, 0.0125, 0, 0, 0)
+
+[node name="tree-large" parent="level/trees" instance=ExtResource("5_p1l7p")]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, -464.059, 174.665, -363.889)
+
+[node name="tree-large2" parent="level/trees" instance=ExtResource("5_p1l7p")]
+transform = Transform3D(-0.942128, 0, -19.9778, 0, 20, 0, 19.9778, 0, -0.942128, 110.856, 174.665, -434.456)
+
+[node name="tree-large3" parent="level/trees" instance=ExtResource("5_p1l7p")]
+transform = Transform3D(-19.985, 0, 0.77543, 0, 20, 0, -0.77543, 0, -19.985, 604.157, 153.324, -393.377)
+
+[node name="tree" parent="level/trees" groups=["glitchy"] instance=ExtResource("6_haga8")]
+transform = Transform3D(4.98762, -0.351568, 0, 0.351568, 4.98762, 0, 0, 0, 5, -74.7625, 8.74363, -181.385)
+glitch_material = ExtResource("7_ijtpi")
+
+[node name="tree45" parent="level/trees" groups=["glitchy"] instance=ExtResource("6_haga8")]
+transform = Transform3D(-1.03472, 9.43492, 1.8496, 12.2138, 1.08834, -0.729291, -1.51441, 2.33113, -7.14551, 804.158, 42.5666, 83.2214)
+glitch_material = ExtResource("7_ijtpi")
+linked_spawners = Array[NodePath]([NodePath("../../obstacle spawners/spawner1"), NodePath(""), NodePath("")])
+
+[node name="tree2" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(1.04397, -0.0735872, 4.88925, 0.351568, 4.98762, 0, -4.87714, 0.34378, 1.04656, 71.6821, 18.4598, -179.696)
+
+[node name="tree3" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(-2.98134, 0.650844, 3.96081, 0.616076, 4.94957, -0.349591, -3.96636, 0.279581, -3.03147, 182.31, 25.8127, -263.495)
+
+[node name="tree4" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(-4.02426, 0.0575506, 2.96682, 0.0966993, 4.99895, 0.0341954, -2.9658, 0.0849001, -4.02453, 398.026, 56.5457, -313.716)
+
+[node name="tree5" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(1.40686, 0.0730624, 4.79744, 0.0592794, 4.99877, -0.0935125, -4.79763, 0.0831897, 1.40565, 790.474, 40.6056, -77.7937)
+
+[node name="tree6" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(5.89416, -0.0511055, 1.00455, 0.282502, 5.81539, -1.36172, -0.965364, 1.38977, 5.73494, 759.95, 32.0344, -23.0138)
+
+[node name="tree7" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(5.52325, 1.06763, -7.865, -1.35086, 9.56853, 0.350223, 7.82133, 0.898694, 5.61457, 607.596, 21.1455, -112.433)
+
+[node name="tree46" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(7.74276, 1.49666, -11.0255, -1.8937, 13.4136, 0.49096, 10.9643, 1.25983, 7.87078, 727.452, 13.6622, 127.022)
+
+[node name="tree55" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(-8.59604, 11.237, -3.6878, 8.75185, 2.97762, -11.327, -7.95457, -8.86707, -8.4771, 830.678, 3.80397, 213.237)
+
+[node name="tree47" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(7.88346, 0.203436, -11.0255, 0.337177, 13.5425, 0.49096, 11.0223, -0.55977, 7.87078, 515.265, 18.3231, 177.702)
+
+[node name="tree48" parent="level/trees" groups=["glitchy"] instance=ExtResource("6_haga8")]
+transform = Transform3D(2.2982, 0.0593061, -3.21419, 0.0982945, 3.94792, 0.143126, 3.21323, -0.163185, 2.29451, 534.578, 14.0266, 80.7763)
+glitch_material = ExtResource("7_ijtpi")
+
+[node name="tree49" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(3.10411, -0.541537, -2.38485, 0.0544319, 3.86798, -0.80747, 2.44496, 0.601421, 3.04577, 660.95, 14.0941, 128.337)
+
+[node name="tree50" parent="level/trees" groups=["glitchy"] instance=ExtResource("6_haga8")]
+transform = Transform3D(4.22453, -0.737004, -3.24566, 0.0740791, 5.26412, -1.09893, 3.32746, 0.818504, 4.14514, 565.475, -1.24682, 275.615)
+glitch_material = ExtResource("7_ijtpi")
+
+[node name="tree51" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(-1.40973, -0.737004, 5.13747, 0.604136, 5.26412, 0.920947, -5.15479, 0.818504, -1.29705, 638.56, 13.3352, 221.792)
+
+[node name="tree52" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(-1.33138, -0.870586, 5.13747, 0.0894135, 5.29792, 0.920947, -5.20995, 0.313397, -1.29705, 576.516, 2.68685, 143.758)
+
+[node name="tree53" parent="level/trees" groups=["glitchy"] instance=ExtResource("6_haga8")]
+transform = Transform3D(-5.06942, 0.653954, 4.85834, -0.544846, 6.87046, -1.49331, -4.87178, -1.44886, -4.88842, 627.936, 15.7808, 65.246)
+glitch_material = ExtResource("7_ijtpi")
+
+[node name="tree54" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(5.3181, 0.653954, -4.58479, 0.465498, 6.87046, 1.51992, 4.60774, -1.44886, 5.13805, 537.765, 17.2552, 31.5384)
+
+[node name="tree8" parent="level/trees" groups=["glitchy"] instance=ExtResource("6_haga8")]
+transform = Transform3D(-9.1626, -1.30147, -2.80308, -1.45458, 9.55442, 0.318542, 2.72678, 0.72349, -9.24909, 451.511, 2.12336, 60.5381)
+glitch_material = ExtResource("7_ijtpi")
+
+[node name="tree44" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(-1.32193, 5.01356, 1.40935, -4.4881, -0.359121, -2.93216, -2.64179, -1.89862, 4.27619, 168.651, 20.4845, -290.337)
+
+[node name="tree9" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(-11.0427, -1.56852, -3.37825, -1.75305, 11.5149, 0.383904, 3.28629, 0.871945, -11.1469, 504.838, 2.12335, 302.37)
+
+[node name="tree10" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(-8.80498, -0.497822, -7.6183, -2.13819, 11.3245, 1.73124, 7.32902, 2.70578, -8.64745, -219.927, 2.12335, 86.6411)
+
+[node name="tree35" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(5.37496, 2.54694, -10.0218, -2.13819, 11.3245, 1.73124, 10.1169, 1.04027, 5.69033, -553.724, 37.7062, 383.459)
+
+[node name="tree36" parent="level/trees" groups=["glitchy"] instance=ExtResource("6_haga8")]
+transform = Transform3D(11.3732, 2.76628, -13.0753, -3.49483, 11.6767, 2.52771, 14.875, 0.62833, 10.5911, -359.263, 33.5507, 345.46)
+glitch_material = ExtResource("7_ijtpi")
+
+[node name="tree43" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(3.52606, 0.388447, -3.97041, -1.71523, 3.41192, -0.546192, 4.14641, 1.08106, 3.15047, 835.567, 36.791, -62.533)
+
+[node name="tree37" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(9.34254, 0.9993, 1.05115, -1.75193, 5.85343, 1.26712, -0.908152, -1.01173, 8.36929, -329.178, 33.5507, 301.093)
+
+[node name="tree22" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(-10.5232, -1.24542, -4.85021, -2.53745, 11.0575, 2.66607, 4.31706, 3.46345, -10.2558, 319.205, 32.5448, -324.762)
+
+[node name="tree23" parent="level/trees" groups=["glitchy"] instance=ExtResource("6_haga8")]
+transform = Transform3D(-10.9932, -1.14043, -5.88834, -2.65144, 10.1326, 3.24836, 4.50455, 3.18098, -12.4582, 137.397, 24.2611, -198.427)
+glitch_material = ExtResource("7_ijtpi")
+
+[node name="tree24" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(-7.13283, 0.603119, -11.7756, 0.196853, 13.782, 0.639534, 8.83597, 0.179824, -9.52011, -40.6337, 24.2611, -98.4129)
+
+[node name="tree25" parent="level/trees" groups=["glitchy"] instance=ExtResource("6_haga8")]
+transform = Transform3D(-2.74632, 0.0867153, -0.749839, 0.0486028, 3.40276, 0.1579, 0.56433, 0.12894, -3.66272, -125.011, 35.9896, -103.13)
+glitch_material = ExtResource("7_ijtpi")
+
+[node name="tree26" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(-2.74632, 0.0867153, -0.749839, 0.0486028, 3.40276, 0.1579, 0.56433, 0.12894, -3.66272, -157.609, 3.43146, -216.262)
+
+[node name="tree27" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(-2.74632, 0.0867153, -0.749839, 0.0486028, 3.40276, 0.1579, 0.56433, 0.12894, -3.66272, 365.747, 3.43146, -216.262)
+
+[node name="tree28" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(-3.13762, 0.212655, -3.8107, 0.0735968, 5.15262, 0.2391, 2.86001, 0.100705, -4.18675, 407.396, 3.43146, -83.0248)
+
+[node name="tree29" parent="level/trees" groups=["glitchy"] instance=ExtResource("6_haga8")]
+transform = Transform3D(-3.98515, 0.270097, -4.84002, 0.352765, 6.53684, -0.0770122, 3.61658, -0.339988, -5.32576, 464.721, 3.43146, -154.967)
+glitch_material = ExtResource("7_ijtpi")
+
+[node name="tree30" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(-6.04361, 0.455593, -2.62978, 0.416523, 7.71829, -0.0909312, 1.96231, -0.235142, -8.08, 519.777, 3.43146, -126.423)
+
+[node name="tree31" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(-3.55181, 0.267751, -1.54551, 0.244789, 4.53601, -0.05344, 1.15325, -0.138192, -4.74859, 575.81, 21.2019, -149.321)
+
+[node name="tree32" parent="level/trees" groups=["glitchy"] instance=ExtResource("6_haga8")]
+transform = Transform3D(-3.55181, 0.267751, -1.54551, 0.244789, 4.53601, -0.05344, 1.15325, -0.138192, -4.74859, 674.959, 14.632, -41.4977)
+glitch_material = ExtResource("7_ijtpi")
+
+[node name="tree33" parent="level/trees" groups=["glitchy"] instance=ExtResource("6_haga8")]
+transform = Transform3D(0.367513, -0.15141, -5.29383, 0.304186, 4.82635, -0.128983, 3.95728, -0.356928, 0.501549, 726.641, 22.2896, -116.89)
+glitch_material = ExtResource("7_ijtpi")
+
+[node name="tree34" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(0.954873, -0.886685, -9.96115, -0.658884, 9.09542, -1.08955, 7.47112, 0.915459, 1.17702, 741.719, 20.6172, -78.4446)
+
+[node name="tree11" parent="level/trees" groups=["glitchy"] instance=ExtResource("6_haga8")]
+transform = Transform3D(-3.69985, 0.984147, -11.0071, -2.13819, 11.3245, 1.73124, 10.8422, 2.56915, -3.41471, -455.208, 2.12337, 210.305)
+glitch_material = ExtResource("7_ijtpi")
+
+[node name="tree12" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(-10.2975, -1.84205, -0.6687, -1.92323, 10.186, 1.55719, 0.37616, 1.65243, -10.3444, -523.977, 20.2283, 35.9237)
+
+[node name="tree13" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(-9.54161, -1.70683, -0.619615, -1.78206, 9.43832, 1.44289, 0.348548, 1.53113, -9.58508, -301.54, 63.2874, -167.11)
+
+[node name="tree14" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(-2.76489, -2.86339, -4.64109, -1.93794, 5.37979, -2.16463, 5.09737, 0.492163, -3.34036, -254.011, 45.3777, -87.6113)
+
+[node name="tree15" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(-3.66758, -1.74527, -4.57014, -3.42836, 4.99154, 0.845094, 3.48977, 3.06951, -3.97278, -241.795, 33.5074, -18.813)
+
+[node name="tree16" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(-4.69112, -3.51598, 1.73628, -3.42836, 4.99154, 0.845094, -1.90344, -0.325168, -5.80125, -498.098, 58.6993, -86.3214)
+
+[node name="tree17" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(-3.68722, -2.50739, -0.148344, -2.50164, 3.64228, 0.616656, -0.225461, 0.592822, -4.41615, -521.912, 58.6993, -29.0893)
+
+[node name="tree18" parent="level/trees" groups=["glitchy"] instance=ExtResource("6_haga8")]
+transform = Transform3D(-4.44458, 0.283118, 0.264919, 0.315444, 4.41283, 0.576272, -0.225461, 0.592822, -4.41615, -438.227, 86.027, -113.145)
+glitch_material = ExtResource("7_ijtpi")
+
+[node name="tree19" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(-1.73241, 1.00511, -5.18695, 0.384792, 6.85182, 0.71517, 5.1448, -0.174012, -1.80009, -50.5989, -9.27325, 81.88)
+
+[node name="tree38" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(4.81221, -0.0153477, -2.58597, 0.384791, 6.85182, 0.71517, 2.51255, -1.01995, 4.8433, -197.944, -3.89457, 219.938)
+
+[node name="tree39" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(-1.178, 1.25539, -7.02753, 0.500327, 8.90911, 0.929903, 6.95964, -0.427984, -1.25635, -203.322, -3.89457, 316.633)
+
+[node name="tree56" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(-1.178, 1.25539, -7.02753, 0.500327, 8.90911, 0.929903, 6.95964, -0.427984, -1.25635, 80.5044, 30.8572, 165.903)
+
+[node name="tree57" parent="level/trees" groups=["glitchy"] instance=ExtResource("6_haga8")]
+transform = Transform3D(-2.228, 0.871252, -5.74094, 0.485099, 5.93248, 0.793441, 6.47098, -0.144752, -2.03613, 143.897, 24.9371, 305.984)
+glitch_material = ExtResource("7_ijtpi")
+
+[node name="tree40" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(-1.178, 1.25539, -7.02753, -0.559, 8.87123, 1.10937, 6.95517, 0.925624, -1.1011, -448.999, 41.3594, 527.768)
+
+[node name="tree41" parent="level/trees" groups=["glitchy"] instance=ExtResource("6_haga8")]
+transform = Transform3D(-6.88032, -0.297553, -2.05584, -0.558739, 6.91851, 1.38982, 1.54172, 1.17946, -8.67107, -332.243, 41.3594, 507.185)
+glitch_material = ExtResource("7_ijtpi")
+
+[node name="tree42" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(3.22997, 1.21637, -7.87038, -0.558739, 6.91852, 1.38982, 6.26761, -0.010083, 4.17984, -163.281, 21.5038, 444.634)
+
+[node name="tree20" parent="level/trees" instance=ExtResource("6_haga8")]
+transform = Transform3D(6.54353, -0.186454, -2.82141, 0.483694, 6.0491, 1.25614, 1.93617, -0.881044, 9.22153, -123.207, 56.0059, -21.6826)
+
+[node name="tree21" parent="level/trees" groups=["glitchy"] instance=ExtResource("6_haga8")]
+transform = Transform3D(3.13013, 0.507032, -8.60962, 0.483694, 6.0491, 1.25614, 6.06373, -0.744259, 4.34413, -204.706, 67.7494, -87.089)
+glitch_material = ExtResource("7_ijtpi")
+
+[node name="boosts + leaves" type="Node3D" parent="level"]
+transform = Transform3D(0.0125, 0, 0, 0, 0.0125, 0, 0, 0, 0.0125, 0, 0, 0)
+
+[node name="boost" parent="level/boosts + leaves" instance=ExtResource("8_wlkm6")]
+transform = Transform3D(2.12128, -0.497284, -2.99091, 0.19831, 3.66519, -0.468742, 3.02549, 0.108423, 2.12776, 175.057, 26.6849, -369.37)
+slowdown_factor = 1.0
+
+[node name="boost2" parent="level/boosts + leaves" instance=ExtResource("8_wlkm6")]
+transform = Transform3D(-1.29291, -0.136636, 3.46444, -0.0310584, 3.69779, 0.134248, -3.46701, 0.0178284, -1.29316, 455.219, 2.4744, -63.7279)
+slowdown_factor = 1.0
+
+[node name="boost3" parent="level/boosts + leaves" instance=ExtResource("8_wlkm6")]
+transform = Transform3D(1.59101, 1.10678, 3.1522, -0.409525, 3.52968, -1.03261, -3.31567, 0.0951251, 1.64011, 292.652, 15.1913, 343.948)
+slowdown_factor = 1.0
+
+[node name="boost4" parent="level/boosts + leaves" instance=ExtResource("8_wlkm6")]
+transform = Transform3D(1.68122, 0.551988, 3.24984, -0.101077, 3.65503, -0.568519, -3.29485, 0.169529, 1.67569, 58.4488, 38.0152, 220.327)
+slowdown_factor = 1.0
+
+[node name="boost5" parent="level/boosts + leaves" instance=ExtResource("8_wlkm6")]
+transform = Transform3D(3.56436, 0.248283, 0.962513, -0.0258332, 3.605, -0.834253, -0.993686, 0.796871, 3.47422, -340.913, 34.0941, -71.889)
+slowdown_factor = 1.0
+
+[node name="boost6" parent="level/boosts + leaves" instance=ExtResource("8_wlkm6")]
+transform = Transform3D(3.43315, 0.915742, 1.03325, -0.80599, 3.57773, -0.492822, -1.12097, 0.232177, 3.51883, -591.677, 48.8013, 100.594)
+slowdown_factor = 1.0
+
+[node name="boost7" parent="level/boosts + leaves" instance=ExtResource("8_wlkm6")]
+transform = Transform3D(0.850226, 0.329019, -3.58629, -0.0303506, 3.68541, 0.330914, 3.60124, -0.0466193, 0.849488, -369.425, 11.5501, -278.121)
+slowdown_factor = 1.0
+
+[node name="pile" parent="level/boosts + leaves" instance=ExtResource("9_j6a8k")]
+transform = Transform3D(-1.12952, 0, -4.24506, 0, 4.39276, 0, 4.24506, 0, -1.12952, -208.409, 2.19638, -273.484)
+
+[node name="pile2" parent="level/boosts + leaves" instance=ExtResource("9_j6a8k")]
+transform = Transform3D(0.867284, -0.502555, -4.27686, -0.143992, 4.35692, -0.54116, 4.30389, 0.247037, 0.843737, -259.895, 3.62643, -322.752)
+
+[node name="pile3" parent="level/boosts + leaves" instance=ExtResource("9_j6a8k")]
+transform = Transform3D(1.60516, 0.352642, -4.07375, -0.0295896, 4.37728, 0.367258, 4.08888, -0.10676, 1.60188, 100.797, 26.5759, -258.176)
+
+[node name="pile4" parent="level/boosts + leaves" instance=ExtResource("9_j6a8k")]
+transform = Transform3D(4.04606, -0.115832, 1.70656, -0.0295896, 4.37728, 0.367258, -1.71023, -0.349767, 4.03102, -296.579, 20.3873, -34.2075)
+
+[node name="pile6" parent="level/boosts + leaves" instance=ExtResource("9_j6a8k")]
+transform = Transform3D(4.04606, -0.115832, 1.70656, -0.0295896, 4.37728, 0.367258, -1.71023, -0.349767, 4.03102, -318.383, 5.79197, 59.1512)
+
+[node name="pile5" parent="level/boosts + leaves" instance=ExtResource("9_j6a8k")]
+transform = Transform3D(4.04606, -0.115832, 1.70656, -0.0295896, 4.37728, 0.367258, -1.71023, -0.349767, 4.03102, -374.471, 31.3536, -58.1188)
+
+[node name="rocks" type="Node3D" parent="level"]
+transform = Transform3D(0.0125, 0, 0, 0, 0.0125, 0, 0, 0, 0.0125, 0, 0, 0)
+
+[node name="rock" parent="level/rocks" groups=["glitchy"] instance=ExtResource("10_xa70q")]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, -92.0405, 4.96628, -213.525)
+glitch_material = ExtResource("11_03xxb")
+
+[node name="rock2" parent="level/rocks" instance=ExtResource("10_xa70q")]
+transform = Transform3D(-29.5704, -15.5837, 14.9416, 17.4516, -29.3585, -5.07129, 18.0428, 2.8564, 29.3932, 777.813, 19.3487, -151.623)
+glitch_material = ExtResource("11_03xxb")
+
+[node name="rock5" parent="level/rocks" groups=["glitchy"] instance=ExtResource("10_xa70q")]
+transform = Transform3D(9.59756, 9.55421, -30.8789, 17.4516, -29.3585, -5.0713, -33.2842, -12.6383, -11.563, 751.556, 19.3487, -284.532)
+glitch_material = ExtResource("11_03xxb")
+
+[node name="rock6" parent="level/rocks" instance=ExtResource("10_xa70q")]
+transform = Transform3D(-26.8294, -7.86355, -22.7733, 17.4516, -29.3585, -5.07129, -21.912, -13.7541, 23.845, 922.268, 36.2783, -173.321)
+glitch_material = ExtResource("11_03xxb")
+
+[node name="rock7" parent="level/rocks" groups=["glitchy"] instance=ExtResource("10_xa70q")]
+transform = Transform3D(8.66904, 21.6078, 10.0571, 23.6907, -11.2456, 9.05542, 14.3756, 5.50216, -20.9879, 884.855, 36.3042, -206.374)
+glitch_material = ExtResource("11_03xxb")
+
+[node name="rock8" parent="level/rocks" instance=ExtResource("10_xa70q")]
+transform = Transform3D(-27.6817, -3.23107, 6.80884, 0.485008, 21.9618, 11.8802, -8.74929, 11.4401, -20.8838, 594.063, 32.6013, -179.107)
+glitch_material = ExtResource("11_03xxb")
+
+[node name="rock9" parent="level/rocks" instance=ExtResource("10_xa70q")]
+transform = Transform3D(-2.21937, 18.9724, -28.9624, 0.490514, 35.0859, 15.7207, 29.277, 0.850415, -2.45888, 556.138, 32.6013, -196.901)
+glitch_material = ExtResource("11_03xxb")
+
+[node name="rock10" parent="level/rocks" instance=ExtResource("10_xa70q")]
+transform = Transform3D(-15.9792, 3.66212, -4.97598, 0.280582, 20.0698, 8.99253, 5.17097, 10.2276, -15.8645, 532.775, 32.6013, -211.223)
+glitch_material = ExtResource("11_03xxb")
+
+[node name="rock11" parent="level/rocks" instance=ExtResource("10_xa70q")]
+transform = Transform3D(-23.4044, -14.7232, -43.8515, -24.7636, 25.056, -2.21183, 22.4799, 12.2728, -48.0915, 507.365, 32.6013, -219.919)
+glitch_material = ExtResource("11_03xxb")
+
+[node name="rock3" parent="level/rocks" groups=["glitchy"] instance=ExtResource("10_xa70q")]
+transform = Transform3D(-15.412, -20.4687, 1.50486, 12.9408, -24.4739, 7.64762e-07, 0.968832, 1.2867, 23.9391, 780.378, 24.3271, 89.095)
+glitch_material = ExtResource("11_03xxb")
+
+[node name="rock12" parent="level/rocks" instance=ExtResource("10_xa70q")]
+transform = Transform3D(-14.065, -18.3395, 23.4057, 21.546, -40.0061, 8.47633e-07, 21.523, 28.0641, 15.2953, 806.758, 9.36699, 267.331)
+glitch_material = ExtResource("11_03xxb")
+
+[node name="rock15" parent="level/rocks" instance=ExtResource("10_xa70q")]
+transform = Transform3D(-6.48377, 3.83646, 24.7886, -15.5384, -40.8631, -1.00883, 25.4778, -23.9455, 5.69311, -341.056, 6.38685, -136.273)
+glitch_material = ExtResource("11_03xxb")
+
+[node name="rock16" parent="level/rocks" instance=ExtResource("10_xa70q")]
+transform = Transform3D(2.73206, -13.6742, 24.2706, -19.2799, -35.9626, -4.30629, 23.5249, -27.8854, -6.34791, -401.064, 7.3138, -109.077)
+glitch_material = ExtResource("11_03xxb")
+
+[node name="rock17" parent="level/rocks" instance=ExtResource("10_xa70q")]
+transform = Transform3D(21.1361, 40.0794, 1.19486, -12.8604, 12.3687, 28.3918, 24.2077, -28.4231, 14.0399, -356.571, 12.4747, -112.944)
+glitch_material = ExtResource("11_03xxb")
+
+[node name="rock18" parent="level/rocks" instance=ExtResource("10_xa70q")]
+transform = Transform3D(4.19692, 23.5027, -2.44022, -15.283, 7.07627, 4.63101, 5.59753, 1.69836, 14.4737, -327.773, 25.1983, -114.018)
+glitch_material = ExtResource("11_03xxb")
+
+[node name="rock19" parent="level/rocks" instance=ExtResource("10_xa70q")]
+transform = Transform3D(-5.42914, -0.778039, -14.558, -15.283, 7.07627, 4.63101, 4.41259, 23.5512, -1.8724, -376.83, 21.9567, -141.716)
+glitch_material = ExtResource("11_03xxb")
+
+[node name="rock20" parent="level/rocks" instance=ExtResource("10_xa70q")]
+transform = Transform3D(7.72655, -2.96741, -7.57848, -8.50617, -1.72617, -7.00725, 0.500168, 16.4833, -2.09813, -361.054, 21.9567, -152.508)
+glitch_material = ExtResource("11_03xxb")
+
+[node name="rock21" parent="level/rocks" instance=ExtResource("10_xa70q")]
+transform = Transform3D(9.98355, -3.83422, -9.79224, -10.9909, -2.2304, -9.05414, 0.646272, 21.2983, -2.71102, -414.319, 21.9567, -157.983)
+glitch_material = ExtResource("11_03xxb")
+
+[node name="rock13" parent="level/rocks" instance=ExtResource("10_xa70q")]
+transform = Transform3D(-33.3555, -5.91405, 17.6722, -3.67495, -29.842, -10.2835, 28.9266, -10.6109, 19.0714, 763.567, 9.36699, 310.689)
+glitch_material = ExtResource("11_03xxb")
+
+[node name="rock14" parent="level/rocks" instance=ExtResource("10_xa70q")]
+transform = Transform3D(-3.73389, -7.03292, 13.3071, -1.69962, -18.6784, -5.32363, 20.0751, -2.88952, 2.02435, 705.98, 9.36699, 351.001)
+glitch_material = ExtResource("11_03xxb")
+
+[node name="rock4" parent="level/rocks" groups=["glitchy"] instance=ExtResource("10_xa70q")]
+transform = Transform3D(-1.29702, -16.3983, 0.777237, 15.0447, -1.4193, 4.17233e-07, 0.0815326, 1.03083, 12.3642, 796.477, 23.9428, 83.6276)
+glitch_material = ExtResource("11_03xxb")
+
+[node name="fences" type="Node3D" parent="level"]
+transform = Transform3D(0.0125, 0, 0, 0, 0.0125, 0, 0, 0, 0.0125, 0, 0, 0)
+
+[node name="fence" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(7.30427, -0.0859095, -0.734942, 0.074327, 8.64275, 0.00638738, 0.821646, -0.018115, 6.53291, -82.1699, 9.28868, -216.144)
+
+[node name="fence63" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(8.76089, -0.105583, 1.10784, 0.0894717, 10.4038, 0.00768886, -1.23873, 0.0047187, 7.83572, -356.02, 9.2887, -228.295)
+
+[node name="fence64" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(7.62554, 3.0826, 3.25842, -2.35154, 9.9371, -1.0369, -3.82323, 0.0363415, 7.13677, -388.241, 16.2807, -210.888)
+
+[node name="fence65" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(7.32154, 0.158043, 4.44238, -0.322048, 10.3937, 0.210623, -4.95852, -0.441698, 6.54575, -411.449, 22.2998, -196.883)
+
+[node name="fence66" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(-4.37645, -0.0169263, -4.86924, 0.766237, 8.12992, -0.567209, 5.39027, -1.16943, -3.87279, -421.945, 28.0416, -186.959)
+
+[node name="fence67" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(-3.13073, -0.265104, -5.58115, 0.766237, 8.12992, -0.567209, 6.19732, -1.13911, -2.74933, -439.598, 29.3753, -163.07)
+
+[node name="fence2" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(7.3489, -0.0859095, -0.130446, 0.073354, 8.64275, 0.0124798, 0.145709, -0.018115, 6.57281, -50.0223, 9.6196, -210.722)
+
+[node name="fence3" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(7.19157, -1.78053, -0.130446, 1.51484, 8.45765, 0.0124797, 0.13985, -0.0513955, 6.57281, -16.4677, 9.99583, -210.057)
+
+[node name="fence4" parent="level/fences" groups=["glitchy"] instance=ExtResource("12_ce315")]
+transform = Transform3D(-7.33264, 0.087768, -0.455761, 0.074327, 8.64275, 0.00638738, 0.509645, 0.00231825, -6.5583, 33.8399, 16.8436, -213.592)
+glitch_material = ExtResource("13_fyffl")
+
+[node name="fence58" parent="level/fences" groups=["glitchy"] instance=ExtResource("12_ce315")]
+transform = Transform3D(5.78264, -0.807083, 6.16598, 1.05342, 10.5388, 0.00784189, -6.84789, 0.939669, 5.20802, 501.267, 59.545, -350.325)
+glitch_material = ExtResource("13_fyffl")
+
+[node name="fence59" parent="level/fences" groups=["glitchy"] instance=ExtResource("12_ce315")]
+transform = Transform3D(2.18158, -0.387767, 3.33821, 0.148976, 5.08346, 0.263746, -3.74412, -0.0236731, 1.95556, 604.397, 42.1947, -301.875)
+glitch_material = ExtResource("13_fyffl")
+linked_spawners = Array[NodePath]([NodePath("../../obstacle spawners/spawner21")])
+
+[node name="fence60" parent="level/fences" groups=["glitchy"] instance=ExtResource("12_ce315")]
+transform = Transform3D(-1.2813, -0.33343, 4.29684, 0.171121, 5.83911, 0.302952, -4.80973, 0.296569, -1.13389, 607.39, 42.1947, -282.869)
+glitch_material = ExtResource("13_fyffl")
+linked_spawners = Array[NodePath]([NodePath("../../obstacle spawners/spawner20")])
+
+[node name="fence61" parent="level/fences" groups=["glitchy"] instance=ExtResource("12_ce315")]
+transform = Transform3D(0.832683, 0.579004, -5.37342, 0.206642, 9.2151, 0.369764, 5.95274, -0.400883, 0.73881, 680.981, 31.2907, -168.991)
+glitch_material = ExtResource("13_fyffl")
+
+[node name="fence62" parent="level/fences" groups=["glitchy"] instance=ExtResource("12_ce315")]
+transform = Transform3D(-1.48179, 0.723202, -5.56005, 0.217983, 9.72082, 0.390056, 6.16499, -0.169885, -1.35018, 683.692, 31.2907, -188.657)
+glitch_material = ExtResource("13_fyffl")
+
+[node name="fence5" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(-7.26425, -1.30074, -0.178661, -1.10614, 8.54475, -0.0163894, 0.200249, 0.0140525, -6.57167, 67.2657, 29.6017, -215.206)
+
+[node name="fence6" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(7.19157, -1.78053, -0.130446, 1.51484, 8.45765, 0.0124797, 0.13985, -0.0513955, 6.57281, 76.9634, 30.8532, -216.335)
+
+[node name="fence7" parent="level/fences" groups=["glitchy"] instance=ExtResource("12_ce315")]
+transform = Transform3D(7.30251, 0.975504, -0.119867, -0.828668, 8.58782, 0.0529521, 0.13985, -0.0513955, 6.57281, 107.882, 30.8532, -215.88)
+glitch_material = ExtResource("13_fyffl")
+
+[node name="fence8" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(5.2278, -0.0583773, 1.26378, 0.0408063, 7.94902, 0.00132308, -1.41561, 0.013554, 4.66714, 229.369, 34.9357, -336.433)
+
+[node name="fence9" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(5.07521, -0.0583771, 1.68834, 0.0404964, 7.94902, 0.00467188, -1.89085, 0.013554, 4.53177, 252.822, 35.1617, -341.416)
+
+[node name="fence10" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(5.2124, -1.51312, 1.68834, 1.157, 7.75006, 0.00467187, -1.94311, 0.555734, 4.53177, 275.952, 35.4305, -350.034)
+
+[node name="fence11" parent="level/fences" groups=["glitchy"] instance=ExtResource("12_ce315")]
+transform = Transform3D(-4.89242, 0.0970772, -2.08601, 0.0678994, 7.94852, 0.0102705, 2.33845, -0.0276931, -4.36457, 309.417, 41.6168, -366.054)
+glitch_material = ExtResource("13_fyffl")
+
+[node name="fence12" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(-4.73394, -1.08439, -1.89836, -0.770685, 7.84432, -0.00697982, 2.0231, 0.450829, -4.44471, 331.867, 53.2757, -376.195)
+
+[node name="fence13" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(5.2124, -1.51312, 1.68834, 1.157, 7.75006, 0.00467187, -1.94311, 0.555734, 4.53177, 338.196, 54.4056, -379.589)
+
+[node name="fence14" parent="level/fences" groups=["glitchy"] instance=ExtResource("12_ce315")]
+transform = Transform3D(-4.91377, -0.0431532, 3.0252, -0.252711, 8.91097, -0.30206, -3.26944, -0.623917, -4.52336, 372.322, 59.1425, -376.208)
+glitch_material = ExtResource("13_fyffl")
+
+[node name="fence15" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(-6.73515, -2.50746, 1.61461, -1.58583, 10.2293, 0.605508, -1.91706, 0.347511, -6.17346, 794.355, 49.3369, -124.96)
+
+[node name="fence16" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(-6.87295, -2.50746, 1.05442, -1.64151, 10.2293, 0.472691, -1.27229, 0.347511, -6.30589, 765.749, 38.1995, -135.114)
+
+[node name="fence17" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(-7.42165, -0.476457, 1.05442, -0.253235, 10.4592, 0.472691, -1.25998, 0.704352, -6.30588, 734.398, 30.8267, -140.909)
+
+[node name="fence18" parent="level/fences" groups=["glitchy"] instance=ExtResource("12_ce315")]
+transform = Transform3D(6.92424, -2.70663, -0.509462, 1.8227, 10.1801, -0.316999, 0.64302, 0.28947, 6.38461, 684.86, 26.8979, -145.009)
+glitch_material = ExtResource("13_fyffl")
+
+[node name="fence19" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(6.49833, 3.24239, -0.862014, -2.156, 9.98775, -0.0621757, 0.861251, 0.538081, 6.34846, 653.986, 34.0291, -148.144)
+
+[node name="fence24" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(5.40199, -2.92598, 3.82898, 2.03837, 10.0632, 0.553278, -4.26799, 1.10276, 5.11057, 702.936, 21.0063, 205.171)
+
+[node name="fence25" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(4.92403, -1.38869, 4.5886, 1.14101, 10.3993, 0.18865, -5.09929, 0.985965, 4.4731, 725.531, 27.4573, 185.845)
+
+[node name="fence26" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(5.01521, -2.90511, 4.44163, 1.01832, 10.053, 1.62115, -5.52659, -0.783952, 4.32935, 747.613, 30.8267, 167.152)
+
+[node name="fence27" parent="level/fences" groups=["glitchy"] instance=ExtResource("12_ce315")]
+transform = Transform3D(-2.22237, 0.342462, -6.09507, 1.8227, 10.1801, -0.316999, 6.58936, -2.70044, -1.96798, 771.49, 26.8979, 125.433)
+glitch_material = ExtResource("13_fyffl")
+
+[node name="fence28" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(-2.33651, -1.27125, -5.97859, -2.156, 9.98775, -0.0621757, 6.1246, 3.03093, -2.30269, 781.802, 34.4316, 96.3299)
+
+[node name="fence29" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(6.49833, 3.24239, -0.862014, -2.156, 9.98775, -0.0621757, 0.861251, 0.538081, 6.34846, 653.986, 34.0291, -148.144)
+
+[node name="fence30" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(5.40199, -2.92598, 3.82898, 2.03837, 10.0632, 0.553278, -4.26799, 1.10276, 5.11057, 702.936, 21.0063, 205.171)
+
+[node name="fence31" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(4.92403, -1.38869, 4.5886, 1.14101, 10.3993, 0.18865, -5.09929, 0.985965, 4.4731, 725.531, 27.4573, 185.845)
+
+[node name="fence32" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(5.01521, -2.90511, 4.44163, 1.01832, 10.053, 1.62115, -5.52659, -0.783952, 4.32935, 747.613, 30.8267, 167.152)
+
+[node name="fence33" parent="level/fences" groups=["glitchy"] instance=ExtResource("12_ce315")]
+transform = Transform3D(-2.22237, 0.342462, -6.09507, 1.8227, 10.1801, -0.316999, 6.58936, -2.70044, -1.96798, 771.49, 26.8979, 125.433)
+glitch_material = ExtResource("13_fyffl")
+
+[node name="fence34" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(-2.33651, -1.27125, -5.97859, -2.156, 9.98775, -0.0621757, 6.1246, 3.03093, -2.30269, 781.802, 34.4316, 96.3299)
+
+[node name="fence35" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(5.30562, -2.28563, -4.08878, 1.87133, 10.1699, -0.168127, 4.46102, -1.54773, 4.93343, 643.425, 23.0387, 38.1671)
+
+[node name="fence36" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(6.04709, -1.82844, -3.27236, 1.08399, 10.3779, -0.549118, 3.71597, -0.0518896, 5.4854, 667.156, 28.9152, 56.2756)
+
+[node name="fence37" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(6.48968, -0.449041, -3.24248, 0.986121, 10.2991, 0.897472, 3.69381, -1.96059, 5.45713, 690.314, 31.728, 73.7174)
+
+[node name="fence38" parent="level/fences" groups=["glitchy"] instance=ExtResource("12_ce315")]
+transform = Transform3D(-7.01337, 2.16793, 0.493539, 1.51194, 10.2845, 0.366011, -0.455565, 0.757325, -6.38324, 736.624, 28.8575, 86.8752)
+glitch_material = ExtResource("13_fyffl")
+
+[node name="fence39" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(-6.38063, -3.764, 0.832428, -2.3955, 9.80572, 0.633993, -1.08055, 0.487818, -6.321, 766.901, 37.6166, 90.9656)
+
+[node name="fence40" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(6.60191, -2.48919, 2.85449, 1.96229, 10.6642, -0.176299, -3.04136, 1.47726, 6.08253, 506.157, 15.8605, 2.35742)
+
+[node name="fence45" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(-5.00244, 1.76349, -4.90737, 1.96229, 10.6642, -0.176299, 5.27359, -2.29531, -4.58945, 488.513, 15.8605, 11.1867)
+
+[node name="fence46" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(-3.92857, 2.28097, -4.39344, -0.0670121, 13.9306, 1.34405, 4.41842, 2.23936, -3.88597, 467.744, 17.1666, 34.1369)
+
+[node name="fence48" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(1.99718, -0.461805, 7.38088, 2.21834, 12.0557, -0.199304, -7.97084, 3.23948, 1.79389, 446.496, 15.8037, 85.5718)
+
+[node name="fence51" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(-5.53932, 1.77966, 5.66651, 0.122144, 12.2967, -1.3337, -6.46105, -1.29331, -4.88335, 472.76, 24.8856, 184.863)
+
+[node name="fence52" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(-5.44839, 1.46736, 5.76895, 1.68961, 12.2417, 0.119702, -6.31699, 2.00872, -4.9437, 496.195, 22.0506, 212.143)
+
+[node name="fence53" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(2.08843, 0.925779, -7.34453, -0.025938, 12.4561, 0.575027, 8.25117, -0.195168, 1.86076, 503.826, 15.9357, 225.417)
+
+[node name="fence54" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(-1.96396, 0.925778, -7.37185, 0.275657, 12.4561, 0.520224, 8.27713, -0.195168, -1.76648, 513.564, 15.8061, 263.344)
+
+[node name="fence49" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(1.10249, -0.772983, -7.51967, 2.21834, 12.0557, -0.199303, 8.14295, -3.17962, 1.0724, 441.776, 15.8037, 107.371)
+
+[node name="fence50" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(2.02426, -2.86313, -6.37013, 1.50888, 15.6395, -0.749385, 6.18912, -2.87643, 2.26616, 447.283, 17.2802, 141.927)
+
+[node name="fence41" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(5.75929, -1.89257, -4.17392, 1.13668, 10.8823, -0.57581, 4.71408, -0.311806, 5.23821, 529.733, 22.0226, -11.2383)
+
+[node name="fence42" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(6.29938, 2.12735, -3.84129, -0.322587, 10.5898, 1.80569, 4.75348, -2.10054, 5.21306, 551.336, 24.9722, 10.1514)
+
+[node name="fence43" parent="level/fences" groups=["glitchy"] instance=ExtResource("12_ce315")]
+transform = Transform3D(-7.22319, 2.14583, 1.41314, 1.58543, 10.7844, 0.383802, -1.46256, 1.09269, -6.56308, 597.599, 21.9622, 30.355)
+glitch_material = ExtResource("13_fyffl")
+
+[node name="fence47" parent="level/fences" groups=["glitchy"] instance=ExtResource("12_ce315")]
+transform = Transform3D(-5.37785, 1.77473, -2.59825, 0.759872, 8.91932, 1.0047, 3.06146, 0.903718, -4.81353, -227.236, 5.59233, 93.0503)
+glitch_material = ExtResource("13_fyffl")
+linked_spawners = Array[NodePath]([NodePath("../../obstacle spawners/spawner24"), NodePath("../../obstacle spawners/spawner25"), NodePath("../../obstacle spawners/spawner26"), NodePath("")])
+
+[node name="fence55" parent="level/fences" groups=["glitchy"] instance=ExtResource("12_ce315")]
+transform = Transform3D(-5.22933, 2.53076, -3.32172, 0.793823, 12.1105, 1.07124, 3.80082, 0.952607, -4.7939, -251.282, 5.59233, 105.052)
+glitch_material = ExtResource("13_fyffl")
+linked_spawners = Array[NodePath]([NodePath("../../obstacle spawners/spawner24"), NodePath("../../obstacle spawners/spawner25"), NodePath("../../obstacle spawners/spawner26"), NodePath("")])
+
+[node name="fence56" parent="level/fences" groups=["glitchy"] instance=ExtResource("12_ce315")]
+transform = Transform3D(5.86102, -1.57103, 1.63779, 1.6266, 8.39585, -1.64932, -1.36889, 3.24996, 5.05251, -287.862, 3.30319, 124.633)
+glitch_material = ExtResource("13_fyffl")
+linked_spawners = Array[NodePath]([NodePath("../../obstacle spawners/spawner24"), NodePath("../../obstacle spawners/spawner25"), NodePath("../../obstacle spawners/spawner26"), NodePath("")])
+
+[node name="fence57" parent="level/fences" groups=["glitchy"] instance=ExtResource("12_ce315")]
+transform = Transform3D(6.17136, 0.543687, -0.718052, -0.577492, 8.76308, -1.49219, 0.672342, 2.53644, 5.30926, -314.778, 10.8363, 128.891)
+glitch_material = ExtResource("13_fyffl")
+
+[node name="fence44" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(-6.47757, -3.9799, 1.75649, -2.51194, 10.2824, 0.66481, -2.02272, -0.0240044, -6.4506, 628.482, 31.1471, 38.8756)
+
+[node name="fence20" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(-7.42165, -0.476457, 1.05442, -0.253235, 10.4592, 0.472691, -1.25998, 0.704352, -6.30588, 639.989, 37.5421, -148.505)
+
+[node name="fence22" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(3.58645, -1.0474, -3.57656, -0.3573, 8.17274, -0.732236, 6.12221, 1.09055, 2.05245, 821.734, 47.0651, -88.8142)
+
+[node name="fence23" parent="level/fences" instance=ExtResource("12_ce315")]
+transform = Transform3D(-4.80778, 0.744659, 3.18998, 0.525435, 8.81678, -0.219896, -6.10276, 0.17246, -2.53201, 815.203, 51.7182, -103.669)
+
+[node name="fence21" parent="level/fences" groups=["glitchy"] instance=ExtResource("12_ce315")]
+transform = Transform3D(3.42492, -3.24902, -6.18755, 0.297063, 11.3338, -2.07538, 7.03628, 1.10297, 3.09942, 602.736, 35.4525, -175.224)
+glitch_material = ExtResource("13_fyffl")
+
+[node name="poles" type="Node3D" parent="level"]
+transform = Transform3D(0.0125, 0, 0, 0, 0.0125, 0, 0, 0, 0.0125, 0, 0, 0)
+
+[node name="pole-left" parent="level/poles" instance=ExtResource("14_7xslu")]
+transform = Transform3D(7, 0, 0, 0, 7, 0, 0, 0, 7, -144.361, 1.52588e-05, 94.516)
+
+[node name="pole-left2" parent="level/poles" instance=ExtResource("14_7xslu")]
+transform = Transform3D(6.99912, 0, 0.110806, 0, 7, 0, -0.110806, 0, 6.99912, -87.5696, 1.52588e-05, 95.9768)
+
+[node name="pole-left3" parent="level/poles" groups=["glitchy"] instance=ExtResource("14_7xslu")]
+transform = Transform3D(6.99912, 0, 0.110806, 0, 7, 0, -0.110806, 0, 6.99912, -42.2858, 1.90735e-05, 99.0921)
+script = ExtResource("15_ytmcw")
+glitch_material = ExtResource("11_03xxb")
+
+[node name="pole-left4" parent="level/poles" instance=ExtResource("14_7xslu")]
+transform = Transform3D(6.95708, 0.527282, -0.566596, -0.548484, 6.9742, -0.244407, 0.546097, 0.287304, 6.97275, 155.085, 19.1972, 205.105)
+
+[node name="pole-left5" parent="level/poles" instance=ExtResource("14_7xslu")]
+transform = Transform3D(6.94595, 0.531764, -0.686335, -0.55627, 6.9742, -0.226127, 0.666627, 0.278922, 6.9626, 204.979, 11.0117, 235.257)
+
+[node name="pole-left6" parent="level/poles" groups=["glitchy"] instance=ExtResource("14_7xslu")]
+transform = Transform3D(6.93153, 0.531764, -0.81919, -0.560498, 6.9742, -0.215435, 0.799804, 0.278922, 6.94856, 242.114, 3.0113, 253.244)
+script = ExtResource("15_ytmcw")
+glitch_material = ExtResource("11_03xxb")
+
+[node name="pole-right" parent="level/poles" instance=ExtResource("16_acgp0")]
+transform = Transform3D(4.65606, 0, -5.22695, 0, 7, 0, 5.22695, 0, 4.65606, 351.499, 42.5088, -455.483)
+
+[node name="pole-right2" parent="level/poles" instance=ExtResource("16_acgp0")]
+transform = Transform3D(4.65606, 0, -5.22695, 0, 7, 0, 5.22695, 0, 4.65606, 379.682, 42.5088, -442.108)
+
+[node name="pole-right3" parent="level/poles" instance=ExtResource("16_acgp0")]
+transform = Transform3D(4.65606, 0, -5.22695, 0, 7, 0, 5.22695, 0, 4.65606, 415.493, 42.5088, -425.09)
+
+[node name="pole-right4" parent="level/poles" instance=ExtResource("16_acgp0")]
+transform = Transform3D(0.720764, 0, -6.9628, 0, 7, 0, 6.9628, 0, 0.720764, 891.747, 43.8131, -168.712)
+
+[node name="pole-right5" parent="level/poles" instance=ExtResource("16_acgp0")]
+transform = Transform3D(0.720764, 0, -6.9628, 0, 7, 0, 6.9628, 0, 0.720764, 906.789, 43.7848, -141.382)
+
+[node name="pole-right6" parent="level/poles" groups=["glitchy"] instance=ExtResource("16_acgp0")]
+transform = Transform3D(0.720764, 0, -6.9628, 0, 7, 0, 6.9628, 0, 0.720764, 925.888, 42.0648, -106.637)
+script = ExtResource("15_ytmcw")
+
+[node name="pole-right7" parent="level/poles" instance=ExtResource("16_acgp0")]
+transform = Transform3D(-6.99445, 0.277382, 0.0278323, 0.27738, 6.9945, -0.00110375, -0.0278542, 0, -6.99995, 717.729, -5.94611, 334.495)
+
+[node name="pole-right8" parent="level/poles" instance=ExtResource("16_acgp0")]
+transform = Transform3D(-6.99445, 0.277382, 0.0278323, 0.27738, 6.9945, -0.00110375, -0.0278542, 0, -6.99995, 688.864, -7.49915, 346.528)
+
+[node name="pole-right9" parent="level/poles" groups=["glitchy"] instance=ExtResource("16_acgp0")]
+transform = Transform3D(-6.99445, 0.277382, 0.0278323, 0.27738, 6.9945, -0.00110375, -0.0278542, 0, -6.99995, 652.178, -9.24939, 361.803)
+script = ExtResource("15_ytmcw")
+
+[node name="pole-right10" parent="level/poles" instance=ExtResource("16_acgp0")]
+transform = Transform3D(-5.33692, 0.21236, 4.52462, 0.27738, 6.9945, -0.00110375, -4.5211, 0.17845, -5.34114, 381.05, -5.94611, 423.461)
+
+[node name="pole-right11" parent="level/poles" instance=ExtResource("16_acgp0")]
+transform = Transform3D(-5.33692, 0.21236, 4.52462, 0.27738, 6.9945, -0.00110375, -4.5211, 0.17845, -5.34114, 351.209, -7.49915, 414.104)
+
+[node name="pole-right12" parent="level/poles" groups=["glitchy"] instance=ExtResource("16_acgp0")]
+transform = Transform3D(-5.33692, 0.21236, 4.52462, 0.27738, 6.9945, -0.00110375, -4.5211, 0.17845, -5.34114, 313.296, -9.24939, 402.196)
+script = ExtResource("15_ytmcw")
+
+[node name="pole-right13" parent="level/poles" instance=ExtResource("16_acgp0")]
+transform = Transform3D(-1.18838, 0.0755699, 6.89797, 0.44343, 6.98594, -0.000139458, -6.88412, 0.436943, -1.19078, -539.556, 29.0542, 267.354)
+
+[node name="pole-right22" parent="level/poles" instance=ExtResource("16_acgp0")]
+transform = Transform3D(-2.2516, 0.143024, 5.2361, 0.361173, 5.69004, -0.000113573, -5.22559, 0.331647, -2.25614, -176.787, -1.73948, 171.796)
+script = ExtResource("17_dla5c")
+
+[node name="pole-right23" parent="level/poles" instance=ExtResource("16_acgp0")]
+transform = Transform3D(-2.34201, 0.148767, 5.44635, 0.375675, 5.91851, -0.000118134, -5.43542, 0.344964, -2.34673, -187.856, -0.882763, 151.672)
+script = ExtResource("17_dla5c")
+
+[node name="pole-right14" parent="level/poles" instance=ExtResource("16_acgp0")]
+transform = Transform3D(-1.18838, 0.0755699, 6.89797, 0.44343, 6.98594, -0.000139458, -6.88412, 0.436943, -1.19078, -556.439, 26.9815, 240.967)
+
+[node name="pole-right15" parent="level/poles" groups=["glitchy"] instance=ExtResource("16_acgp0")]
+transform = Transform3D(-1.18838, 0.0755699, 6.89797, 0.44343, 6.98594, -0.000139458, -6.88412, 0.436943, -1.19078, -577.85, 31.4649, 207.594)
+script = ExtResource("15_ytmcw")
+
+[node name="pole-right16" parent="level/poles" instance=ExtResource("16_acgp0")]
+transform = Transform3D(4.81584, -0.0161559, 2.22004, 0.154349, 5.29241, -0.296308, -2.21473, 0.333708, 4.80675, -635.745, 53.3464, 19.0432)
+
+[node name="pole-right17" parent="level/poles" instance=ExtResource("16_acgp0")]
+transform = Transform3D(4.81584, -0.0161559, 2.22004, 0.154349, 5.29241, -0.296308, -2.21473, 0.333708, 4.80675, -627.98, 48.3493, -6.14119)
+
+[node name="pole-right18" parent="level/poles" groups=["glitchy"] instance=ExtResource("16_acgp0")]
+transform = Transform3D(4.81584, -0.0161559, 2.22004, 0.154349, 5.29241, -0.296308, -2.21473, 0.333708, 4.80675, -611.398, 46.0885, -49.6048)
+script = ExtResource("15_ytmcw")
+
+[node name="pole-right19" parent="level/poles" instance=ExtResource("16_acgp0")]
+transform = Transform3D(5.20112, -0.101022, 1.14024, 0.155105, 6.18069, -0.293524, -1.14953, 0.37687, 5.11946, -524.239, 14.8202, -207.533)
+
+[node name="pole-right20" parent="level/poles" instance=ExtResource("16_acgp0")]
+transform = Transform3D(5.20112, -0.101022, 1.14024, 0.155105, 6.18069, -0.293524, -1.14953, 0.37687, 5.11946, -504.979, 12.7172, -221.37)
+
+[node name="pole-right21" parent="level/poles" groups=["glitchy"] instance=ExtResource("16_acgp0")]
+transform = Transform3D(5.20112, -0.101022, 1.14024, 0.155105, 6.18069, -0.293524, -1.14953, 0.37687, 5.11946, -480.376, 16.3339, -238.659)
+script = ExtResource("15_ytmcw")
+
+[node name="leaf_storm" parent="level" instance=ExtResource("18_qnmm2")]
+transform = Transform3D(0.776958, 0, 0.517429, 0, 0.875, 0, -0.402444, 0, 0.998946, -5.24015, -0.170795, -0.146036)
+visible = false
+fog_strength = 0.9
+
+[node name="obstacle spawners" type="Node3D" parent="level"]
+transform = Transform3D(0.0125, 0, 0, 0, 0.0125, 0, 0, 0, 0.0125, 0, 0, 0)
+
+[node name="spawner1" type="Node3D" parent="level/obstacle spawners" groups=["phase_spawners"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 743.415, 34.3099, 51.0624)
+script = ExtResource("19_fxr6g")
+scene_to_spawn = ExtResource("6_haga8")
+override_rotation = Vector3(90, 180, 10)
+override_scale = Vector3(9, 9, 9)
+use_transform_override = true
+spawn_probability = 0.33
+
+[node name="spawner2" type="Node3D" parent="level/obstacle spawners" groups=["phase_spawners"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 554.208, 2.42688, -58.0286)
+script = ExtResource("19_fxr6g")
+scene_to_spawn = ExtResource("6_haga8")
+override_scale = Vector3(7, 7, 7)
+use_transform_override = true
+always_active = true
+max_phases_before_forced_spawn = 4
+spawn_probability = 0.25
+
+[node name="spawner4" type="Node3D" parent="level/obstacle spawners" groups=["phase_spawners"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 399.051, 0.343468, 127.144)
+script = ExtResource("19_fxr6g")
+scene_to_spawn = ExtResource("6_haga8")
+override_rotation = Vector3(0, 70, 0)
+override_scale = Vector3(5, 5, 5)
+use_transform_override = true
+always_active = true
+max_phases_before_forced_spawn = 3
+spawn_probability = 0.3
+
+[node name="spawner3" type="Node3D" parent="level/obstacle spawners" groups=["phase_spawners"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 341.151, 0.343472, 71.0681)
+script = ExtResource("19_fxr6g")
+scene_to_spawn = ExtResource("6_haga8")
+override_scale = Vector3(7, 7, 7)
+use_transform_override = true
+always_active = true
+max_phases_before_forced_spawn = 4
+spawn_probability = 0.25
+
+[node name="spawner5" type="Node3D" parent="level/obstacle spawners" groups=["phase_spawners"]]
+transform = Transform3D(0.821452, 0.00684221, 0.570236, 0.00200697, 0.999887, -0.0148887, -0.570274, 0.0133748, 0.821346, 187.719, 27.4454, 270.784)
+script = ExtResource("19_fxr6g")
+scene_to_spawn = ExtResource("12_ce315")
+override_rotation = Vector3(15, 0, 0)
+override_scale = Vector3(8, 8, 8)
+use_transform_override = true
+always_active = true
+max_phases_before_forced_spawn = 4
+spawn_probability = 0.25
+
+[node name="spawner6" type="Node3D" parent="level/obstacle spawners" groups=["phase_spawners"]]
+transform = Transform3D(0.556448, -0.00621398, 0.830859, 0.0120414, 0.999927, -0.000585982, -0.830795, 0.0103308, 0.556482, 116.939, 38.2212, 235.859)
+script = ExtResource("19_fxr6g")
+scene_to_spawn = ExtResource("12_ce315")
+override_rotation = Vector3(20, 100, 0)
+override_scale = Vector3(8, 8, 8)
+use_transform_override = true
+always_active = true
+max_phases_before_forced_spawn = 4
+spawn_probability = 0.25
+
+[node name="spawner7" type="Node3D" parent="level/obstacle spawners" groups=["phase_spawners"]]
+transform = Transform3D(0.816043, -0.00621398, 0.577957, 0.0110417, 0.999927, -0.00483938, -0.577885, 0.0103308, 0.816053, 106.044, 30.834, 170.746)
+script = ExtResource("19_fxr6g")
+scene_to_spawn = ExtResource("12_ce315")
+override_rotation = Vector3(0, -100, 0)
+override_scale = Vector3(7, 7, 7)
+use_transform_override = true
+always_active = true
+max_phases_before_forced_spawn = 4
+spawn_probability = 0.25
+
+[node name="spawner8" type="Node3D" parent="level/obstacle spawners" groups=["phase_spawners"]]
+transform = Transform3D(0.816043, -0.00621398, 0.577957, 0.0110417, 0.999927, -0.00483938, -0.577885, 0.0103308, 0.816053, 163.419, 13.4025, 317.709)
+script = ExtResource("19_fxr6g")
+scene_to_spawn = ExtResource("9_j6a8k")
+override_scale = Vector3(7, 7, 7)
+use_transform_override = true
+always_active = true
+max_phases_before_forced_spawn = 4
+spawn_probability = 0.25
+
+[node name="spawner9" type="Node3D" parent="level/obstacle spawners" groups=["phase_spawners"]]
+transform = Transform3D(0.816043, -0.00621398, 0.577957, 0.0110417, 0.999927, -0.00483938, -0.577885, 0.0103308, 0.816053, -586.359, 50.695, 158.363)
+script = ExtResource("19_fxr6g")
+scene_to_spawn = ExtResource("9_j6a8k")
+override_rotation = Vector3(0, 0, -10)
+override_scale = Vector3(6, 6, 6)
+use_transform_override = true
+always_active = true
+max_phases_before_forced_spawn = 8
+spawn_probability = 0.125
+
+[node name="spawner13" type="Node3D" parent="level/obstacle spawners" groups=["phase_spawners"]]
+transform = Transform3D(0.816043, -0.00621398, 0.577957, 0.0110417, 0.999927, -0.00483938, -0.577885, 0.0103308, 0.816053, -567.779, 46.5332, 34.0513)
+script = ExtResource("19_fxr6g")
+scene_to_spawn = ExtResource("9_j6a8k")
+override_rotation = Vector3(0, 0, -15)
+override_scale = Vector3(6, 6, 6)
+use_transform_override = true
+always_active = true
+max_phases_before_forced_spawn = 8
+spawn_probability = 0.125
+
+[node name="spawner14" type="Node3D" parent="level/obstacle spawners" groups=["phase_spawners"]]
+transform = Transform3D(0.816043, -0.00621398, 0.577957, 0.0110417, 0.999927, -0.00483938, -0.577885, 0.0103308, 0.816053, -586.164, 49.1342, -50.8906)
+script = ExtResource("19_fxr6g")
+scene_to_spawn = ExtResource("9_j6a8k")
+override_rotation = Vector3(0, 15, -15)
+override_scale = Vector3(6, 6, 6)
+use_transform_override = true
+always_active = true
+max_phases_before_forced_spawn = 7
+spawn_probability = 0.125
+
+[node name="spawner15" type="Node3D" parent="level/obstacle spawners" groups=["phase_spawners"]]
+transform = Transform3D(0.816043, -0.00621398, 0.577957, 0.0110417, 0.999927, -0.00483938, -0.577885, 0.0103308, 0.816053, -520.359, 33.4215, -166.03)
+script = ExtResource("19_fxr6g")
+scene_to_spawn = ExtResource("9_j6a8k")
+override_rotation = Vector3(0, 0, -10)
+override_scale = Vector3(6, 6, 6)
+use_transform_override = true
+always_active = true
+max_phases_before_forced_spawn = 7
+spawn_probability = 0.125
+
+[node name="spawner10" type="Node3D" parent="level/obstacle spawners" groups=["phase_spawners"]]
+transform = Transform3D(0.816043, -0.00621398, 0.577957, 0.0110417, 0.999927, -0.00483938, -0.577885, 0.0103308, 0.816053, -286.574, 6.2104, 153.286)
+script = ExtResource("19_fxr6g")
+scene_to_spawn = ExtResource("9_j6a8k")
+override_rotation = Vector3(0, 90, 0)
+override_scale = Vector3(6, 6, 6)
+use_transform_override = true
+always_active = true
+max_phases_before_forced_spawn = 8
+spawn_probability = 0.125
+
+[node name="spawner11" type="Node3D" parent="level/obstacle spawners" groups=["phase_spawners"]]
+transform = Transform3D(0.816043, -0.00621398, 0.577957, 0.0110417, 0.999927, -0.00483938, -0.577885, 0.0103308, 0.816053, -322.028, 17.4382, 226.771)
+script = ExtResource("19_fxr6g")
+scene_to_spawn = ExtResource("9_j6a8k")
+override_rotation = Vector3(0, 90, 0)
+override_scale = Vector3(6, 6, 6)
+use_transform_override = true
+always_active = true
+max_phases_before_forced_spawn = 7
+spawn_probability = 0.125
+
+[node name="spawner12" type="Node3D" parent="level/obstacle spawners" groups=["phase_spawners"]]
+transform = Transform3D(0.816043, -0.00621398, 0.577957, 0.0110417, 0.999927, -0.00483938, -0.577885, 0.0103308, 0.816053, -432.909, 42.9932, 274.813)
+script = ExtResource("19_fxr6g")
+scene_to_spawn = ExtResource("9_j6a8k")
+override_rotation = Vector3(0, 90, 0)
+override_scale = Vector3(6, 6, 6)
+use_transform_override = true
+always_active = true
+max_phases_before_forced_spawn = 8
+spawn_probability = 0.125
+
+[node name="spawner18" type="Node3D" parent="level/obstacle spawners" groups=["phase_spawners"]]
+transform = Transform3D(0.816043, -0.00621398, 0.577957, 0.0110417, 0.999927, -0.00483938, -0.577885, 0.0103308, 0.816053, 310.058, 40.6723, -460.406)
+script = ExtResource("19_fxr6g")
+scene_to_spawn = ExtResource("10_xa70q")
+override_rotation = Vector3(0, 90, 0)
+override_scale = Vector3(14, 14, 15)
+use_transform_override = true
+always_active = true
+max_phases_before_forced_spawn = 8
+spawn_probability = 0.125
+
+[node name="spawner19" type="Node3D" parent="level/obstacle spawners" groups=["phase_spawners"]]
+transform = Transform3D(0.816043, -0.00621398, 0.577957, 0.0110417, 0.999927, -0.00483938, -0.577885, 0.0103308, 0.816053, 309.551, 40.6723, -377.701)
+script = ExtResource("19_fxr6g")
+scene_to_spawn = ExtResource("10_xa70q")
+override_rotation = Vector3(60, 170, 0)
+override_scale = Vector3(18, 16, 18)
+use_transform_override = true
+always_active = true
+max_phases_before_forced_spawn = 8
+spawn_probability = 0.125
+
+[node name="spawner20" type="Node3D" parent="level/obstacle spawners" groups=["phase_spawners"]]
+transform = Transform3D(0.816043, -0.00621398, 0.577957, 0.0110417, 0.999927, -0.00483938, -0.577885, 0.0103308, 0.816053, 584.179, 35.8239, -229.44)
+script = ExtResource("19_fxr6g")
+scene_to_spawn = ExtResource("10_xa70q")
+override_rotation = Vector3(60, 170, 0)
+override_scale = Vector3(24, 26, 28)
+use_transform_override = true
+spawn_probability = 0.33
+
+[node name="spawner21" type="Node3D" parent="level/obstacle spawners" groups=["phase_spawners"]]
+transform = Transform3D(0.816043, -0.00621398, 0.577957, 0.0110417, 0.999927, -0.00483938, -0.577885, 0.0103308, 0.816053, 589.365, 35.9168, -259.491)
+script = ExtResource("19_fxr6g")
+scene_to_spawn = ExtResource("10_xa70q")
+override_rotation = Vector3(60, 40, 0)
+override_scale = Vector3(21, 28, 25)
+use_transform_override = true
+spawn_probability = 0.33
+
+[node name="spawner22" type="Node3D" parent="level/obstacle spawners" groups=["phase_spawners"]]
+transform = Transform3D(0.816043, -0.00621398, 0.577957, 0.0110417, 0.999927, -0.00483938, -0.577885, 0.0103308, 0.816053, 367.506, -1.16295, 330.965)
+script = ExtResource("19_fxr6g")
+scene_to_spawn = ExtResource("10_xa70q")
+override_rotation = Vector3(60, 40, 0)
+override_scale = Vector3(17, 20, 18)
+use_transform_override = true
+always_active = true
+max_phases_before_forced_spawn = 4
+spawn_probability = 0.25
+
+[node name="spawner23" type="Node3D" parent="level/obstacle spawners" groups=["phase_spawners"]]
+transform = Transform3D(0.816043, -0.00621398, 0.577957, 0.0110417, 0.999927, -0.00483938, -0.577885, 0.0103308, 0.816053, 243.362, 16.4607, 374.684)
+script = ExtResource("19_fxr6g")
+scene_to_spawn = ExtResource("10_xa70q")
+override_rotation = Vector3(60, 40, 0)
+override_scale = Vector3(14, 17, 16)
+use_transform_override = true
+always_active = true
+max_phases_before_forced_spawn = 4
+spawn_probability = 0.2
+
+[node name="spawner24" type="Node3D" parent="level/obstacle spawners" groups=["phase_spawners"]]
+transform = Transform3D(0.816043, -0.00621398, 0.577957, 0.0110417, 0.999927, -0.00483938, -0.577885, 0.0103308, 0.816053, -276.772, 3.05723, 222.361)
+script = ExtResource("19_fxr6g")
+scene_to_spawn = ExtResource("10_xa70q")
+override_rotation = Vector3(60, 40, 0)
+override_scale = Vector3(28, 26, 29)
+use_transform_override = true
+max_phases_before_forced_spawn = 4
+spawn_probability = 0.1
+
+[node name="spawner25" type="Node3D" parent="level/obstacle spawners" groups=["phase_spawners"]]
+transform = Transform3D(0.816043, -0.00621398, 0.577957, 0.0110417, 0.999927, -0.00483938, -0.577885, 0.0103308, 0.816053, -284.469, 9.47593, 171.355)
+script = ExtResource("19_fxr6g")
+scene_to_spawn = ExtResource("10_xa70q")
+override_rotation = Vector3(0, 80, 100)
+override_scale = Vector3(32, 28, 33)
+use_transform_override = true
+max_phases_before_forced_spawn = 4
+spawn_probability = 0.1
+
+[node name="spawner26" type="Node3D" parent="level/obstacle spawners" groups=["phase_spawners"]]
+transform = Transform3D(0.816043, -0.00621398, 0.577957, 0.0110417, 0.999927, -0.00483938, -0.577885, 0.0103308, 0.816053, -311.164, 9.47593, 154.418)
+script = ExtResource("19_fxr6g")
+scene_to_spawn = ExtResource("10_xa70q")
+override_rotation = Vector3(120, 0, 300)
+override_scale = Vector3(28, 32, 29)
+use_transform_override = true
+max_phases_before_forced_spawn = 4
+spawn_probability = 0.1
+
+[node name="floaty objects" type="Node3D" parent="level"]
+transform = Transform3D(0.0125, 0, 0, 0, 0.0125, 0, 0, 0, 0.0125, 0, 0, 0)
+visible = false
+
+[node name="rock" parent="level/floaty objects" groups=["floaty"] instance=ExtResource("10_xa70q")]
+transform = Transform3D(47.5268, 0, 0, 0, 23.4651, 0, 0, 0, 24.0187, 239.25, 141.783, 165.767)
+glitch_material = ExtResource("11_03xxb")
+
+[node name="rock2" parent="level/floaty objects" groups=["floaty"] instance=ExtResource("10_xa70q")]
+transform = Transform3D(24.9488, 19.9015, 1.71687, -17.2243, 3.4433, 22.1067, 36.6016, -11.9451, 9.23291, 160.803, 141.783, 416.815)
+glitch_material = ExtResource("11_03xxb")
+
+[node name="rock3" parent="level/floaty objects" groups=["floaty"] instance=ExtResource("10_xa70q")]
+transform = Transform3D(-14.2772, 17.4812, -10.885, -8.03996, 3.80086, 27.7511, 14.9557, 18.7314, 4.52739, 92.5186, 73.1804, 415.605)
+glitch_material = ExtResource("11_03xxb")
+
+[node name="rock4" parent="level/floaty objects" groups=["floaty"] instance=ExtResource("10_xa70q")]
+transform = Transform3D(-14.2772, 17.4812, -10.885, -8.03996, 3.80086, 27.7511, 14.9557, 18.7314, 4.52739, 532.538, 147.018, -223.184)
+glitch_material = ExtResource("11_03xxb")
+
+[node name="rock5" parent="level/floaty objects" groups=["floaty"] instance=ExtResource("10_xa70q")]
+transform = Transform3D(-6.99987, 6.68295, 32.4715, 10.3477, 38.3339, -3.2496, -31.4269, 11.1335, -8.30251, 295.595, 104.732, -114.13)
+glitch_material = ExtResource("11_03xxb")
+
+[node name="rock6" parent="level/floaty objects" groups=["floaty"] instance=ExtResource("10_xa70q")]
+transform = Transform3D(-6.99987, 6.68295, 32.4715, 10.3477, 38.3339, -3.2496, -31.4269, 11.1335, -8.30251, -364.419, 104.732, 212.659)
+glitch_material = ExtResource("11_03xxb")
+
+[node name="rock7" parent="level/floaty objects" groups=["floaty"] instance=ExtResource("10_xa70q")]
+transform = Transform3D(-6.99987, 6.68295, 32.4715, 10.3477, 38.3339, -3.2496, -31.4269, 11.1335, -8.30251, -636.201, 121.173, -0.613281)
+glitch_material = ExtResource("11_03xxb")
+
+[node name="pole-left" parent="level/floaty objects" groups=["floaty", "glitchy"] instance=ExtResource("14_7xslu")]
+transform = Transform3D(3.60596, 14.0691, -4.57833, -2.47529, 5.2196, 14.0901, 14.5868, -2.59226, 3.52282, -10.7431, 100.386, 320.734)
+script = ExtResource("15_ytmcw")
+glitch_material = ExtResource("11_03xxb")
+
+[node name="pole-left5" parent="level/floaty objects" groups=["floaty", "glitchy"] instance=ExtResource("14_7xslu")]
+transform = Transform3D(-5.71616, 12.9556, 5.60193, -12.6359, -7.39026, 4.19794, 6.29, -3.07249, 13.524, -512.824, 100.386, -221.474)
+script = ExtResource("15_ytmcw")
+glitch_material = ExtResource("11_03xxb")
+
+[node name="pole-left6" parent="level/floaty objects" groups=["floaty", "glitchy"] instance=ExtResource("14_7xslu")]
+transform = Transform3D(3.37214, -12.5146, -7.99474, 10.5281, -3.76726, 10.3378, -10.4734, -7.81632, 7.81775, -263.009, 100.386, -11.7589)
+script = ExtResource("15_ytmcw")
+glitch_material = ExtResource("11_03xxb")
+
+[node name="pole-left7" parent="level/floaty objects" groups=["floaty", "glitchy"] instance=ExtResource("14_7xslu")]
+transform = Transform3D(-5.91246, -13.2924, -4.50091, -2.4965, -3.80993, 14.5312, -13.8099, 6.37964, -0.699902, 902.527, 176.283, -162.835)
+script = ExtResource("15_ytmcw")
+glitch_material = ExtResource("11_03xxb")
+
+[node name="pole-left2" parent="level/floaty objects" groups=["floaty", "glitchy"] instance=ExtResource("14_7xslu")]
+transform = Transform3D(-2.47572, 7.81287, 12.0489, -3.63815, 11.4866, -8.19574, -13.8918, -4.4006, -0.000895923, 166.146, 100.386, -50.2474)
+script = ExtResource("15_ytmcw")
+glitch_material = ExtResource("11_03xxb")
+
+[node name="pole-left3" parent="level/floaty objects" groups=["floaty", "glitchy"] instance=ExtResource("14_7xslu")]
+transform = Transform3D(-2.47572, 7.81287, 12.0489, -3.63815, 11.4866, -8.19574, -13.8918, -4.4006, -0.000895923, -492.284, 321.562, 104.028)
+script = ExtResource("15_ytmcw")
+glitch_material = ExtResource("11_03xxb")
+
+[node name="pole-left4" parent="level/floaty objects" groups=["floaty", "glitchy"] instance=ExtResource("14_7xslu")]
+transform = Transform3D(-12.1205, 5.35244, -6.06573, -7.98632, -9.65743, 7.4364, -1.28852, 9.50961, 10.966, 559.667, 240.226, -328.213)
+script = ExtResource("15_ytmcw")
+glitch_material = ExtResource("11_03xxb")
+
+[node name="fence" parent="level/floaty objects" groups=["floaty"] instance=ExtResource("12_ce315")]
+transform = Transform3D(11.8434, 1.93095, 2.02578, -2.56553, 11.0106, 4.5039, -1.11821, -4.81025, 11.1225, 123.235, 85.3359, 73.7006)
+glitch_material = ExtResource("13_fyffl")
+
+[node name="fence2" parent="level/floaty objects" groups=["floaty"] instance=ExtResource("12_ce315")]
+transform = Transform3D(-4.11038, 8.03166, -8.1668, -5.27219, 6.3764, 8.9244, 10.169, 6.55236, 1.32585, 301.259, 172.879, 19.1627)
+glitch_material = ExtResource("13_fyffl")
+
+[node name="fence6" parent="level/floaty objects" groups=["floaty"] instance=ExtResource("12_ce315")]
+transform = Transform3D(6.91999, 4.7296, -8.82293, 9.42266, 0.544458, 7.68223, 3.38035, -11.1997, -3.35243, 324.439, 59.5076, 447.838)
+glitch_material = ExtResource("13_fyffl")
+
+[node name="fence7" parent="level/floaty objects" groups=["floaty"] instance=ExtResource("12_ce315")]
+transform = Transform3D(6.91999, 4.7296, -8.82293, 9.42266, 0.544458, 7.68223, 3.38035, -11.1997, -3.35243, 740.756, 159.309, -202.307)
+glitch_material = ExtResource("13_fyffl")
+
+[node name="fence8" parent="level/floaty objects" groups=["floaty"] instance=ExtResource("12_ce315")]
+transform = Transform3D(-2.84159, -8.78235, 7.93064, 10.0047, -6.13855, -3.21306, 6.3191, 5.76957, 8.65336, 971.233, 159.309, -120.292)
+glitch_material = ExtResource("13_fyffl")
+
+[node name="fence3" parent="level/floaty objects" groups=["floaty"] instance=ExtResource("12_ce315")]
+transform = Transform3D(14.691, -2.00639, 10.1124, -7.77532, 9.40379, 13.1615, -6.76987, -15.1544, 6.8283, -204.15, 172.879, 677.619)
+glitch_material = ExtResource("13_fyffl")
+
+[node name="fence4" parent="level/floaty objects" groups=["floaty"] instance=ExtResource("12_ce315")]
+transform = Transform3D(14.691, -2.00639, 10.1124, -7.77532, 9.40379, 13.1615, -6.76987, -15.1544, 6.8283, -205.606, 154.699, -271.974)
+glitch_material = ExtResource("13_fyffl")
+
+[node name="fence5" parent="level/floaty objects" groups=["floaty"] instance=ExtResource("12_ce315")]
+transform = Transform3D(14.691, -2.00639, 10.1124, -7.77532, 9.40379, 13.1615, -6.76987, -15.1544, 6.8283, 430.161, 151.126, -242.093)
+glitch_material = ExtResource("13_fyffl")
+
+[node name="tree" parent="level/floaty objects" groups=["floaty", "glitchy"] instance=ExtResource("6_haga8")]
+transform = Transform3D(-1.47853, 4.99579, 4.67504, 6.36201, -0.756175, 2.82011, 2.51769, 4.84461, -4.38075, 233.592, 123.356, 183.117)
+glitch_material = ExtResource("7_ijtpi")
+
+[node name="tree2" parent="level/floaty objects" groups=["floaty", "glitchy"] instance=ExtResource("6_haga8")]
+transform = Transform3D(5.35178, -3.69711, 2.58648, 4.32915, 3.07656, -4.55997, 1.27161, 5.08588, 4.63863, -530.063, 268.855, -80.5075)
+glitch_material = ExtResource("7_ijtpi")
+
+[node name="tree3" parent="level/floaty objects" groups=["floaty", "glitchy"] instance=ExtResource("6_haga8")]
+transform = Transform3D(6.44616, 6.67339, 4.74414, 0.780141, -6.51107, 8.09884, 8.15061, -4.65464, -4.52723, 820.227, 268.855, -225.908)
+glitch_material = ExtResource("7_ijtpi")
+
+[node name="pole-left" parent="level" instance=ExtResource("14_7xslu")]
+transform = Transform3D(-0.0387864, 0, 0.0355039, 0, 0.0525824, 0, -0.0355039, 0, -0.0387864, 10.5926, 0.374155, -0.70247)
+script = ExtResource("20_hwxeq")
+
+[node name="pole-left2" parent="level" instance=ExtResource("14_7xslu")]
+transform = Transform3D(-0.0387864, 0, 0.0355039, 0, 0.0525824, 0, -0.0355039, 0, -0.0387864, 10.5569, 0.374155, -0.472829)
+script = ExtResource("20_hwxeq")
+
+[node name="pole-left3" parent="level" instance=ExtResource("14_7xslu")]
+transform = Transform3D(-0.0387864, 0, 0.0355039, 0, 0.0525824, 0, -0.0355039, 0, -0.0387864, 10.3829, 0.374155, -0.170763)
+script = ExtResource("20_hwxeq")
+
+[node name="pole-left4" parent="level" instance=ExtResource("14_7xslu")]
+transform = Transform3D(-0.0387864, 0, 0.0355039, 0, 0.0525824, 0, -0.0355039, 0, -0.0387864, 10.135, 0.374154, 0.251913)
+script = ExtResource("20_hwxeq")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="level"]
+libraries = {
+"": SubResource("AnimationLibrary_7w4d1")
+}
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, 0, 803.057, 1800)
+current = true
+fov = 65.0
+far = 6000.0

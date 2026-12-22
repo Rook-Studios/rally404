@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3 uid="uid://d2gb6r783fxw4"]
+
+[ext_resource type="Shader" path="res://resources/glitch_2.gdshader" id="1_66hu5"]
+[ext_resource type="Texture2D" uid="uid://cdes7q68d7a8c" path="res://assets/glitch-wood.png" id="2_toaa1"]
+
+[resource]
+render_priority = 1
+shader = ExtResource("1_66hu5")
+shader_parameter/shake_power = 0.25
+shader_parameter/shake_rate = 0.408
+shader_parameter/shake_speed = 2.5
+shader_parameter/shake_block_size = 1.5
+shader_parameter/chroma_offset = 1.5
+shader_parameter/brightness_offset = 3.5
+shader_parameter/glitch_alpha = 0.3
+shader_parameter/idle_alpha = 0.25
+shader_parameter/albedo_texture = ExtResource("2_toaa1")

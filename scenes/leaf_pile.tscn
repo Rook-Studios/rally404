@@ -1,0 +1,61 @@
+[gd_scene load_steps=8 format=3 uid="uid://bm6s3h2f5y5bq"]
+
+[ext_resource type="Script" path="res://scripts/leaf_pile.gd" id="1_0qx0x"]
+[ext_resource type="Texture2D" uid="uid://dcv2jvy34dlha" path="res://assets/leaf-pile.png" id="2_vtulp"]
+[ext_resource type="Texture2D" uid="uid://d1u22hnxvcsts" path="res://assets/test assets/test-shadow.png" id="3_gbjk0"]
+[ext_resource type="Material" uid="uid://crbnlgh5kuwl" path="res://resources/leaf_storm_orange.tres" id="4_v1qvy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bxyg4"]
+size = Vector3(5.01353, 2, 3.86145)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_i0un2"]
+lifetime_randomness = 0.6
+emission_shape = 1
+emission_sphere_radius = 0.5
+direction = Vector3(0, 1, 0)
+flatness = 0.27
+initial_velocity_min = 8.0
+initial_velocity_max = 10.0
+angular_velocity_min = 4.99998
+angular_velocity_max = 4.99998
+gravity = Vector3(0, -80, 0)
+linear_accel_min = -1.0
+linear_accel_max = 1.0
+scale_min = 2.5
+scale_max = 6.5
+
+[sub_resource type="QuadMesh" id="QuadMesh_x0hpr"]
+material = ExtResource("4_v1qvy")
+size = Vector2(10, 10)
+
+[node name="pile" type="Area3D"]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0)
+script = ExtResource("1_0qx0x")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0530167, 0.5, -0.0442905)
+shape = SubResource("BoxShape3D_bxyg4")
+
+[node name="sprite_high" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1, 0, 0.697161, 0)
+shaded = true
+texture = ExtResource("2_vtulp")
+
+[node name="sprite_flat" type="Sprite3D" parent="."]
+transform = Transform3D(1.45564, 0, 0, 0, -3.81767e-08, -1.45564, 0, 0.873381, -6.36278e-08, 0, -0.549733, 0)
+modulate = Color(1, 1, 1, 0.482353)
+texture = ExtResource("3_gbjk0")
+
+[node name="burst" type="GPUParticles3D" parent="."]
+process_mode = 1
+transform = Transform3D(-0.999935, 0, -0.0113968, 0, 1, 0, 0.0113968, 0, -0.999935, 0, 0, 0)
+amount = 6
+speed_scale = 1.2
+explosiveness = 0.95
+randomness = 0.6
+fixed_fps = 0
+process_material = SubResource("ParticleProcessMaterial_i0un2")
+draw_pass_1 = SubResource("QuadMesh_x0hpr")
+
+[node name="cooldown" type="Timer" parent="."]
+one_shot = true

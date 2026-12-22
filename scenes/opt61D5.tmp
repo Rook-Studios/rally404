@@ -1,0 +1,138 @@
+[gd_scene load_steps=14 format=3 uid="uid://b1fuhyprrmuee"]
+
+[ext_resource type="Script" path="res://scripts/options_menu.gd" id="1_8c8gf"]
+[ext_resource type="Theme" uid="uid://clrxb68adsstb" path="res://resources/ui-main.tres" id="1_x35vw"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_s75aa"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sfpca"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jwd2p"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_e81mg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3eicl"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cggow"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_e4mho"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ui8q3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o28mv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o8p34"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lknc5"]
+
+[node name="OptionsMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8c8gf")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.207843, 0.207843, 0.207843, 0.643137)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+
+[node name="top_label" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("1_x35vw")
+text = "OPTIONS"
+
+[node name="music_box" type="VBoxContainer" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="music_label" type="Label" parent="CenterContainer/VBoxContainer/music_box"]
+layout_mode = 2
+theme = ExtResource("1_x35vw")
+theme_override_font_sizes/font_size = 48
+text = "Music Vol."
+
+[node name="music_slider" type="HSlider" parent="CenterContainer/VBoxContainer/music_box"]
+layout_mode = 2
+theme = ExtResource("1_x35vw")
+min_value = -40.0
+max_value = 0.0
+value = -6.0
+
+[node name="sfx_box" type="VBoxContainer" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="sfx_label" type="Label" parent="CenterContainer/VBoxContainer/sfx_box"]
+layout_mode = 2
+theme = ExtResource("1_x35vw")
+theme_override_font_sizes/font_size = 48
+text = "SFX Vol."
+
+[node name="sfx_slider" type="HSlider" parent="CenterContainer/VBoxContainer/sfx_box"]
+layout_mode = 2
+theme = ExtResource("1_x35vw")
+min_value = -40.0
+max_value = 0.0
+value = -6.0
+
+[node name="pixel_box" type="VBoxContainer" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="pixel_label" type="Label" parent="CenterContainer/VBoxContainer/pixel_box"]
+layout_mode = 2
+theme = ExtResource("1_x35vw")
+theme_override_font_sizes/font_size = 48
+text = "Pixel Size"
+
+[node name="pixel_slider" type="HSlider" parent="CenterContainer/VBoxContainer/pixel_box"]
+layout_mode = 2
+theme = ExtResource("1_x35vw")
+max_value = 4.0
+value = 2.0
+
+[node name="pixel_tooltip" type="Label" parent="CenterContainer/VBoxContainer/pixel_box"]
+layout_mode = 2
+theme = ExtResource("1_x35vw")
+theme_override_font_sizes/font_size = 32
+text = "test test"
+horizontal_alignment = 1
+
+[node name="minimap_toggle" type="CheckBox" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("1_x35vw")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/focus = SubResource("StyleBoxEmpty_s75aa")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_sfpca")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_jwd2p")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_e81mg")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_3eicl")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_cggow")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_e4mho")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_ui8q3")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_o28mv")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_o8p34")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_lknc5")
+text = "MINIMAP"
+alignment = 1
+
+[node name="back_button" type="Button" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("1_x35vw")
+theme_override_font_sizes/font_size = 48
+text = "BACK"

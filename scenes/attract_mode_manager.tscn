@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bio8ba3nlckje"]
+
+[ext_resource type="Script" path="res://scripts/AttractModeManager.gd" id="1_3lqqv"]
+
+[node name="attract_mode_manager" type="Node"]
+script = ExtResource("1_3lqqv")

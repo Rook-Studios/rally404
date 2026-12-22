@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://c86hce7v60kqx"]
+
+[ext_resource type="PackedScene" uid="uid://dgg6c7mwkje0q" path="res://assets/sm-pine-tree.glb" id="1_5yic6"]
+
+[node name="sm-pine-tree" instance=ExtResource("1_5yic6")]
+
+[node name="mesh" parent="." index="0"]
+transform = Transform3D(10, 0, 0, 0, 33, 0, 0, 0, 10, 0, 2.33747, 0)

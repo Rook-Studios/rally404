@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://b6dtffs2lfdkt"]
+
+[ext_resource type="Texture2D" uid="uid://c0t6vjuqe1bot" path="res://assets/test assets/icon.svg" id="1_8utsq"]
+[ext_resource type="Script" path="res://scripts/wimdy.gd" id="1_q8sxs"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p14yp"]
+
+[node name="wimdy" type="Area3D"]
+transform = Transform3D(30, 0, 0, 0, 16.047, 0, 0, 0, 28.326, 0, 0, 0)
+script = ExtResource("1_q8sxs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_p14yp")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0.474217, 0)
+visible = false
+modulate = Color(1, 1, 1, 0.466667)
+texture = ExtResource("1_8utsq")
+
+[node name="Sprite3D2" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, -0.395348, 0)
+visible = false
+modulate = Color(1, 1, 1, 0.466667)
+texture = ExtResource("1_8utsq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

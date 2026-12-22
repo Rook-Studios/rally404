@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bu36r3mnh33v5"]
+
+[ext_resource type="PackedScene" uid="uid://berse7e5xfsxc" path="res://assets/cc-bigtop-sign.glb" id="1_sov61"]
+
+[node name="cc-bigtop-sign" instance=ExtResource("1_sov61")]
+transform = Transform3D(7, 0, 0, 0, 7, 0, 0, 0, 7, 0, 0, 0)

@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://b6ouqhocl7b30"]
+
+[ext_resource type="PackedScene" uid="uid://buridu5fiu6ki" path="res://assets/tree.glb" id="1_qxlrk"]
+
+[node name="tree" instance=ExtResource("1_qxlrk")]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0, 0, 0)
+
+[node name="StaticBody3D" parent="mesh" index="0"]
+collision_layer = 2

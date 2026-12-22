@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://b7whs1jx4ufvt"]
+
+[ext_resource type="Script" path="res://scripts/tt_tutorial_sign.gd" id="1_6daui"]
+[ext_resource type="PackedScene" uid="uid://bjulksjcb0gsx" path="res://assets/tt-signpost.glb" id="1_t1ba8"]
+[ext_resource type="FontFile" uid="uid://dykmubdruve0q" path="res://resources/newer-super-mario-bros-ds.otf" id="2_ecvhk"]
+
+[node name="TutorialSign" type="Node3D"]
+script = ExtResource("1_6daui")
+
+[node name="tt-signpost" parent="." instance=ExtResource("1_t1ba8")]
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 1.5047, 4.98337, -0.00799733)
+pixel_size = 0.01
+text = "R - Reset Car Position             Esc - Pause Menu"
+font = ExtResource("2_ecvhk")
+font_size = 128
+outline_size = 127
+autowrap_mode = 2
+width = 2500.0

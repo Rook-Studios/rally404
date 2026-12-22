@@ -1,0 +1,75 @@
+[gd_scene load_steps=7 format=3 uid="uid://b8uog8xkxg5fq"]
+
+[ext_resource type="PackedScene" uid="uid://ca3g3ptigd1jy" path="res://assets/sm-campfire.glb" id="1_d5wxw"]
+[ext_resource type="Script" path="res://scripts/sm_campfire.gd" id="2_18u1t"]
+[ext_resource type="Texture2D" uid="uid://cvplf7h2sih6j" path="res://assets/sm-fire-sheet.png" id="2_rsmx3"]
+
+[sub_resource type="Animation" id="Animation_l84ac"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_ipjkq"]
+resource_name = "flicker"
+length = 0.666
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_c046k"]
+_data = {
+"RESET": SubResource("Animation_l84ac"),
+"flicker": SubResource("Animation_ipjkq")
+}
+
+[node name="sm-campfire" instance=ExtResource("1_d5wxw")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
+script = ExtResource("2_18u1t")
+
+[node name="fire" type="Sprite3D" parent="." index="1"]
+transform = Transform3D(0.675833, 0, 0, 0, 0.675833, 0, 0, 0, 0.675833, 0.21661, 1.87836, 0.607782)
+texture = ExtResource("2_rsmx3")
+hframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="fire" index="0"]
+libraries = {
+"": SubResource("AnimationLibrary_c046k")
+}
+
+[node name="fire2" type="Sprite3D" parent="." index="2"]
+transform = Transform3D(-0.0655505, 0, -0.672646, 0, 0.675833, 0, 0.672646, 0, -0.0655505, 0.21661, 1.87836, 0.607782)
+texture = ExtResource("2_rsmx3")
+hframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="fire2" index="0"]
+libraries = {
+"": SubResource("AnimationLibrary_c046k")
+}
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.976472, 1.03678, 0.723477)
+light_color = Color(1, 0.342, 0.16, 1)
+light_energy = 6.859
+light_specular = 7.035
+omni_range = 20.0
+omni_attenuation = 0.1

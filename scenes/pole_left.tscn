@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://661cyp4lh3cu"]
+
+[ext_resource type="PackedScene" uid="uid://5sewpeko2s6k" path="res://assets/pole-left.glb" id="1_vbsib"]
+
+[node name="pole-left" instance=ExtResource("1_vbsib")]
+transform = Transform3D(7, 0, 0, 0, 7, 0, 0, 0, 7, 0, 0, 0)
+
+[node name="StaticBody3D" parent="mesh" index="0"]
+collision_layer = 2

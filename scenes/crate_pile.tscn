@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="uid://dw6cm63h04lmb"]
+
+[ext_resource type="PackedScene" uid="uid://ya48hxm1c4ii" path="res://scenes/cc_crate.tscn" id="1_4kvyy"]
+
+[node name="crate_pile" type="Node3D"]
+
+[node name="cc-crate" parent="." instance=ExtResource("1_4kvyy")]
+
+[node name="cc-crate2" parent="." instance=ExtResource("1_4kvyy")]
+transform = Transform3D(0.999334, 0.0365042, 0, 0, -4.37114e-08, -1, -0.0365042, 0.999334, -4.36557e-08, 10.8865, 0, 0)
+
+[node name="cc-crate3" parent="." instance=ExtResource("1_4kvyy")]
+transform = Transform3D(-0.277797, 0, 0.659822, 0, 0.715916, 0, -0.659822, 0, -0.277797, 5.24719, 11.5462, 0.205997)
+
+[node name="cc-crate4" parent="." instance=ExtResource("1_4kvyy")]
+transform = Transform3D(-0.641941, 0, -0.463647, 0, 0.791869, 0, 0.463647, 0, -0.641941, -10.9801, 1.90735e-06, 1.15557)

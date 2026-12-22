@@ -1,0 +1,55 @@
+[gd_resource type="Theme" load_steps=9 format=3 uid="uid://5p0oscaeeplw"]
+
+[ext_resource type="FontFile" uid="uid://dykmubdruve0q" path="res://resources/newer-super-mario-bros-ds.otf" id="1_txf5g"]
+[ext_resource type="Texture2D" uid="uid://co3nroxpxkcd6" path="res://assets/track-1_tt_grass-texture-dark.png" id="2_heha8"]
+[ext_resource type="Texture2D" uid="uid://cqgahg4m7p8qf" path="res://assets/track-1_tt-grass-texture.png" id="3_j7rks"]
+[ext_resource type="Texture2D" uid="uid://21nlu3bgoqrt" path="res://assets/track-1_tt_grass-texture-darker.png" id="4_enabw"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r4y6r"]
+texture = ExtResource("2_heha8")
+axis_stretch_horizontal = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_66i7a"]
+texture = ExtResource("2_heha8")
+axis_stretch_horizontal = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m18ns"]
+content_margin_top = 8.0
+texture = ExtResource("3_j7rks")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bmjf6"]
+texture = ExtResource("4_enabw")
+axis_stretch_horizontal = 1
+
+[resource]
+default_font = ExtResource("1_txf5g")
+Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
+Button/colors/font_focus_color = Color(0.85098, 0.647059, 0.129412, 1)
+Button/colors/font_hover_color = Color(0.85098, 0.647059, 0.129412, 1)
+Button/colors/font_hover_pressed_color = Color(0.584314, 0.443137, 0.0705882, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(0.584314, 0.443137, 0.0705882, 1)
+Button/constants/align_to_largest_stylebox = 0
+Button/constants/h_separation = 0
+Button/constants/icon_max_width = 0
+Button/constants/outline_size = 24
+Button/font_sizes/font_size = 32
+Button/fonts/font = ExtResource("1_txf5g")
+Button/icons/icon = null
+Button/styles/disabled = null
+Button/styles/focus = SubResource("StyleBoxTexture_r4y6r")
+Button/styles/hover = SubResource("StyleBoxTexture_66i7a")
+Button/styles/normal = SubResource("StyleBoxTexture_m18ns")
+Button/styles/pressed = SubResource("StyleBoxTexture_bmjf6")
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0.835294)
+Label/constants/line_spacing = 3
+Label/constants/outline_size = 32
+Label/constants/shadow_offset_x = 0
+Label/constants/shadow_offset_y = 12
+Label/font_sizes/font_size = 96
+Label/fonts/font = ExtResource("1_txf5g")

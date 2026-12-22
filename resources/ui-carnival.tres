@@ -1,0 +1,54 @@
+[gd_resource type="Theme" load_steps=9 format=3 uid="uid://qqjkbirvqc3l"]
+
+[ext_resource type="FontFile" uid="uid://dykmubdruve0q" path="res://resources/newer-super-mario-bros-ds.otf" id="1_8k7dp"]
+[ext_resource type="Texture2D" uid="uid://dpnfkkc6egcit" path="res://assets/cc-level-button-dark.png" id="2_5xmvu"]
+[ext_resource type="Texture2D" uid="uid://dj6lxk208jv11" path="res://assets/cc-level-button.png" id="3_wbiex"]
+[ext_resource type="Texture2D" uid="uid://blsx350raof1s" path="res://assets/cc-level-button-darker.png" id="4_vo43x"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r4y6r"]
+texture = ExtResource("2_5xmvu")
+axis_stretch_horizontal = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_66i7a"]
+texture = ExtResource("2_5xmvu")
+axis_stretch_horizontal = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m18ns"]
+content_margin_top = 8.0
+texture = ExtResource("3_wbiex")
+axis_stretch_horizontal = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bmjf6"]
+texture = ExtResource("4_vo43x")
+axis_stretch_horizontal = 1
+
+[resource]
+default_font = ExtResource("1_8k7dp")
+Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
+Button/colors/font_focus_color = Color(0.85098, 0.647059, 0.129412, 1)
+Button/colors/font_hover_color = Color(0.85098, 0.647059, 0.129412, 1)
+Button/colors/font_hover_pressed_color = Color(0.584314, 0.443137, 0.0705882, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(0.584314, 0.443137, 0.0705882, 1)
+Button/constants/align_to_largest_stylebox = 0
+Button/constants/h_separation = 0
+Button/constants/icon_max_width = 0
+Button/constants/outline_size = 24
+Button/font_sizes/font_size = 32
+Button/fonts/font = ExtResource("1_8k7dp")
+Button/icons/icon = null
+Button/styles/disabled = null
+Button/styles/focus = SubResource("StyleBoxTexture_r4y6r")
+Button/styles/hover = SubResource("StyleBoxTexture_66i7a")
+Button/styles/normal = SubResource("StyleBoxTexture_m18ns")
+Button/styles/pressed = SubResource("StyleBoxTexture_bmjf6")
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0.835294)
+Label/constants/line_spacing = 3
+Label/constants/outline_size = 32
+Label/constants/shadow_offset_x = 0
+Label/constants/shadow_offset_y = 12
+Label/font_sizes/font_size = 96
+Label/fonts/font = ExtResource("1_8k7dp")

@@ -1,0 +1,10 @@
+[gd_scene load_steps=4 format=3 uid="uid://du568yojv8uef"]
+
+[ext_resource type="PackedScene" uid="uid://b5fox2ellnc3c" path="res://assets/fence.glb" id="1_40g2w"]
+[ext_resource type="Script" path="res://scripts/tree_s.gd" id="2_kp6vs"]
+[ext_resource type="Material" uid="uid://bn0ol4yi1akrh" path="res://resources/glitch-r.tres" id="3_8oa0e"]
+
+[node name="fence" instance=ExtResource("1_40g2w")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+script = ExtResource("2_kp6vs")
+glitch_material = ExtResource("3_8oa0e")

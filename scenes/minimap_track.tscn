@@ -1,0 +1,41 @@
+[gd_scene load_steps=8 format=3 uid="uid://d3ue5olvd41vn"]
+
+[ext_resource type="Script" path="res://scripts/minimap_track.gd" id="1_ls148"]
+[ext_resource type="PackedScene" uid="uid://cekwugqn7rhu" path="res://assets/track-2-map.glb" id="1_xbvc1"]
+[ext_resource type="Texture2D" uid="uid://diyau3v75pjhy" path="res://assets/minimap-sprite.png" id="2_vciup"]
+[ext_resource type="Texture2D" uid="uid://b5ts8oi0o4yfp" path="res://assets/minimap-sprite-sm.png" id="3_oumbf"]
+[ext_resource type="Texture2D" uid="uid://c0tjqpfc5l8eh" path="res://assets/minimap_sprite-cc.png" id="3_tdtai"]
+[ext_resource type="Texture2D" uid="uid://i1xtwi7qdeph" path="res://assets/minimap-sprite-tt.png" id="3_uq8oq"]
+
+[sub_resource type="Environment" id="Environment_gfu4e"]
+background_mode = 1
+background_color = Color(1, 1, 1, 0)
+
+[node name="MinimapTrack" type="Node3D"]
+script = ExtResource("1_ls148")
+
+[node name="track-2-map" parent="." instance=ExtResource("1_xbvc1")]
+visible = false
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_gfu4e")
+
+[node name="carnival" type="Sprite3D" parent="."]
+transform = Transform3D(4.20446, 0, 0, 0, -1.79759e-07, 3.89839, 0, -4.1124, -1.70405e-07, -0.202163, -0.636408, -0.813056)
+texture_filter = 0
+texture = ExtResource("3_tdtai")
+
+[node name="mountain" type="Sprite3D" parent="."]
+transform = Transform3D(4.20446, 0, 0, 0, -1.79759e-07, 3.89839, 0, -4.1124, -1.70405e-07, -0.202163, -1.58266, -0.813056)
+texture_filter = 0
+texture = ExtResource("3_oumbf")
+
+[node name="tutorial" type="Sprite3D" parent="."]
+transform = Transform3D(3.0422, 0, 0, 0, -1.30067e-07, 2.82074, 0, -2.97559, -1.23299e-07, -0.202163, -1.89541, -0.813056)
+texture_filter = 0
+texture = ExtResource("3_uq8oq")
+
+[node name="forest" type="Sprite3D" parent="."]
+transform = Transform3D(3.0422, 0, 0, 0, -1.30067e-07, 2.82074, 0, -2.97559, -1.23299e-07, 2.59825, -1.89541, -0.813056)
+texture_filter = 0
+texture = ExtResource("2_vciup")

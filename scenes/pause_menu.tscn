@@ -1,0 +1,202 @@
+[gd_scene load_steps=8 format=3 uid="uid://c5da77jjxpech"]
+
+[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="1_pqr3g"]
+[ext_resource type="Theme" uid="uid://clrxb68adsstb" path="res://resources/ui-main.tres" id="2_5x525"]
+[ext_resource type="Script" path="res://scripts/ui-button.gd" id="3_vwgq1"]
+[ext_resource type="PackedScene" uid="uid://b1fuhyprrmuee" path="res://scenes/options_menu.tscn" id="4_mr6vo"]
+[ext_resource type="Texture2D" uid="uid://bvoo0lnbxt3t3" path="res://resources/medal-bronze.png" id="4_r50mc"]
+[ext_resource type="Texture2D" uid="uid://d0wbpnx52g6ux" path="res://resources/medal-silver.png" id="5_8xyda"]
+[ext_resource type="Texture2D" uid="uid://d4bs3yvjpkl05" path="res://resources/medal-gold.png" id="6_yxcy7"]
+
+[node name="PauseMenu" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_pqr3g")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+modulate = Color(1, 1, 1, 0.596078)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.945098)
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LevelName" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 37.0
+offset_right = 756.0
+offset_bottom = 235.0
+theme = ExtResource("2_5x525")
+theme_override_font_sizes/font_size = 128
+text = "Test Level"
+
+[node name="TimesBox" type="VBoxContainer" parent="Panel"]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 285.0
+offset_right = 539.0
+offset_bottom = 965.0
+
+[node name="BestTime" type="Label" parent="Panel/TimesBox"]
+layout_mode = 2
+theme = ExtResource("2_5x525")
+theme_override_constants/outline_size = 24
+theme_override_font_sizes/font_size = 72
+text = "Best Time"
+
+[node name="GoldTime" type="Label" parent="Panel/TimesBox"]
+layout_mode = 2
+theme = ExtResource("2_5x525")
+theme_override_colors/font_color = Color(0.85098, 0.647059, 0.129412, 1)
+theme_override_constants/outline_size = 24
+theme_override_font_sizes/font_size = 64
+text = "Gold"
+
+[node name="SilverTime" type="Label" parent="Panel/TimesBox"]
+layout_mode = 2
+theme = ExtResource("2_5x525")
+theme_override_colors/font_color = Color(0.376471, 0.396078, 0.411765, 1)
+theme_override_constants/outline_size = 24
+theme_override_font_sizes/font_size = 64
+text = "Silver"
+
+[node name="BronzeTime" type="Label" parent="Panel/TimesBox"]
+layout_mode = 2
+theme = ExtResource("2_5x525")
+theme_override_colors/font_color = Color(0.501961, 0.25098, 0.0705882, 1)
+theme_override_constants/outline_size = 24
+theme_override_font_sizes/font_size = 64
+text = "Bronze"
+
+[node name="MedalContainer" type="HBoxContainer" parent="Panel"]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 763.0
+offset_right = 960.0
+offset_bottom = 1019.0
+
+[node name="MedalB" type="TextureRect" parent="Panel/MedalContainer"]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+texture = ExtResource("4_r50mc")
+
+[node name="VSeparator" type="VSeparator" parent="Panel/MedalContainer"]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+
+[node name="MedalS" type="TextureRect" parent="Panel/MedalContainer"]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+texture = ExtResource("5_8xyda")
+
+[node name="VSeparator2" type="VSeparator" parent="Panel/MedalContainer"]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+
+[node name="MedalG" type="TextureRect" parent="Panel/MedalContainer"]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+texture = ExtResource("6_yxcy7")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 278.0
+offset_top = -267.0
+offset_right = 698.0
+offset_bottom = 415.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ButtonResume" type="Button" parent="Panel/VBoxContainer"]
+custom_minimum_size = Vector2(420, 120)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("2_5x525")
+theme_override_font_sizes/font_size = 72
+text = "Resume"
+script = ExtResource("3_vwgq1")
+outline_color = Color(1, 1, 1, 1)
+
+[node name="HSeparator" type="HSeparator" parent="Panel/VBoxContainer"]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ButtonRestart" type="Button" parent="Panel/VBoxContainer"]
+custom_minimum_size = Vector2(380, 120)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("2_5x525")
+theme_override_font_sizes/font_size = 64
+text = "Restart"
+script = ExtResource("3_vwgq1")
+outline_color = Color(1, 1, 1, 1)
+
+[node name="HSeparator2" type="HSeparator" parent="Panel/VBoxContainer"]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ButtonOptions" type="Button" parent="Panel/VBoxContainer"]
+custom_minimum_size = Vector2(340, 120)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("2_5x525")
+theme_override_font_sizes/font_size = 56
+text = "Options"
+script = ExtResource("3_vwgq1")
+outline_color = Color(1, 1, 1, 1)
+
+[node name="HSeparator3" type="HSeparator" parent="Panel/VBoxContainer"]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ButtonMenu" type="Button" parent="Panel/VBoxContainer"]
+custom_minimum_size = Vector2(300, 120)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("2_5x525")
+theme_override_font_sizes/font_size = 32
+text = "Return to Menu"
+script = ExtResource("3_vwgq1")
+outline_color = Color(1, 1, 1, 1)
+
+[node name="OptionsMenu" parent="." instance=ExtResource("4_mr6vo")]
+process_mode = 0
+visible = false
+layout_mode = 1

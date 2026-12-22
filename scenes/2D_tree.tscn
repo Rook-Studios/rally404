@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://b53x5o0o4yba6"]
+
+[ext_resource type="Texture2D" uid="uid://cq0qm2mhedraw" path="res://assets/test assets/tree-a.png" id="1_761qj"]
+
+[node name="2dtree" type="Sprite3D"]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0)
+modulate = Color(0.73, 0.4672, 0.4672, 1)
+shaded = true
+texture = ExtResource("1_761qj")

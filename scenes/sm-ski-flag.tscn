@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://5tf8b5uirmkk"]
+
+[ext_resource type="PackedScene" uid="uid://dragfeyxf06xi" path="res://assets/sm-ski-flag.glb" id="1_0f4bb"]
+
+[node name="sm-ski-flag" instance=ExtResource("1_0f4bb")]
+transform = Transform3D(3.371, 0, 0, 0, 4.5, 0, 0, 0, 3.371, 0, 0, 0)

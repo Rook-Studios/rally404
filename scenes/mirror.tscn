@@ -1,0 +1,51 @@
+[gd_scene load_steps=7 format=3 uid="uid://04folk6djtog"]
+
+[ext_resource type="Script" path="res://scripts/mirror.gd" id="1_gkp8q"]
+[ext_resource type="Shader" path="res://resources/mirror.gdshader" id="2_5xabi"]
+[ext_resource type="Texture2D" uid="uid://c2yg266svo4h2" path="res://assets/track-4-white.png" id="3_0b44k"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_qvof6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_abit4"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_5xabi")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nu6pm"]
+size = Vector3(30, 30, 0.1)
+
+[node name="mirror" type="Node3D"]
+script = ExtResource("1_gkp8q")
+pixels_per_unit = 100
+mirror_zoom = 1.75
+
+[node name="quad" type="MeshInstance3D" parent="."]
+layers = 2
+mesh = SubResource("QuadMesh_qvof6")
+surface_material_override/0 = SubResource("ShaderMaterial_abit4")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="quad"]
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="quad/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0547066, 0.12533, 0.105377)
+shape = SubResource("BoxShape3D_nu6pm")
+
+[node name="SubViewport" type="SubViewport" parent="."]
+unique_name_in_owner = true
+size = Vector2i(100, 100)
+
+[node name="Camera3D" type="Camera3D" parent="SubViewport"]
+unique_name_in_owner = true
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.68294, 1.9177, -3.0806)
+projection = 2
+fov = 70.01
+size = 0.571429
+frustum_offset = Vector2(1.68294, -1.9177)
+near = 3.1306
+far = 54.0
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(11.3764, 0, 0, 0, 11.3764, 0, 0, 0, 11.3764, 0, 0, 0.427808)
+modulate = Color(1, 1, 1, 0.270588)
+texture = ExtResource("3_0b44k")

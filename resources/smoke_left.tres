@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://d0w0mnoc4o054"]
+
+[ext_resource type="Texture2D" uid="uid://bquq6gcy3trw4" path="res://assets/ui-smoke-left.png" id="1_ufisi"]
+
+[resource]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_texture = ExtResource("1_ufisi")

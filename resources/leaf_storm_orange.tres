@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://crbnlgh5kuwl"]
+
+[ext_resource type="Texture2D" uid="uid://boyauxnbwqd0e" path="res://assets/part-leaf-orange.png" id="1_8ja8k"]
+
+[resource]
+transparency = 1
+albedo_texture = ExtResource("1_8ja8k")
+billboard_mode = 1
+grow_amount = -2.909

@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://ya48hxm1c4ii"]
+
+[ext_resource type="PackedScene" uid="uid://do7o8gdxstknj" path="res://assets/cc-crate.glb" id="1_0b6rq"]
+
+[node name="cc-crate" instance=ExtResource("1_0b6rq")]
+
+[node name="mesh" parent="." index="0"]
+gravity_scale = 3.0
+
+[node name="CollisionShape3D" parent="mesh" index="1"]
+transform = Transform3D(4.85026, 0, 0, 0, 4.85026, 0, 0, 0, 4.85026, 0, 0, 0)

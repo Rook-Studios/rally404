@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" load_steps=4 format=3 uid="uid://vlu4qswgi6a"]
+
+[ext_resource type="Shader" path="res://resources/water.gdshader" id="1_eb6hq"]
+[ext_resource type="Texture2D" uid="uid://cmeea7g7vhml8" path="res://assets/test assets/test-sky-ni.png" id="2_1klmu"]
+[ext_resource type="Texture2D" uid="uid://dj5504vqtluj1" path="res://assets/test assets/grass.jpg" id="3_mhlaw"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_eb6hq")
+shader_parameter/albedo = Color(0.790333, 0.63, 1, 1)
+shader_parameter/scroll_speed1 = Vector2(0.05, 0)
+shader_parameter/scroll_speed2 = Vector2(-0.03, 0)
+shader_parameter/blend_factor = 0.5
+shader_parameter/scale1 = Vector2(1, 1)
+shader_parameter/scale2 = Vector2(1, 1)
+shader_parameter/wave_strength = 0.02
+shader_parameter/wave_scale = 0.02
+shader_parameter/pixelation_level = 16
+shader_parameter/FoamSize = 0.5
+shader_parameter/WaterOpacity = 1.0
+shader_parameter/FoamGlowIntensity = 0.0
+shader_parameter/water_texture1 = ExtResource("2_1klmu")
+shader_parameter/water_texture2 = ExtResource("3_mhlaw")

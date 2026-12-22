@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://bbd2ow4lwd3q3"]
+
+[ext_resource type="Script" path="res://scripts/wrong_way_area.gd" id="1_6yp4f"]
+[ext_resource type="Texture2D" uid="uid://c0t6vjuqe1bot" path="res://assets/test assets/icon.svg" id="2_uandj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vu31c"]
+size = Vector3(1.11646, 0.29541, 1.1084)
+
+[node name="wrong_way_area" type="Area3D"]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0.92127, 0)
+script = ExtResource("1_6yp4f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0213623, -0.352295, -0.034668)
+shape = SubResource("BoxShape3D_vu31c")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(0.986827, 0, 0, 0, -4.31357e-08, 0.986827, 0, -0.986827, -4.31357e-08, 0, -0.470175, 0)
+visible = false
+modulate = Color(1, 1, 1, 0.478431)
+texture = ExtResource("2_uandj")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

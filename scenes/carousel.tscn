@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://b28ppbvnmlywv"]
+
+[ext_resource type="PackedScene" uid="uid://q4utsbduoit1" path="res://assets/cc-carousel.glb" id="1_y55g4"]
+[ext_resource type="Script" path="res://scripts/carousel.gd" id="2_r2uxe"]
+
+[node name="cc-carousel" node_paths=PackedStringArray("pivot", "rotating_nodes") instance=ExtResource("1_y55g4")]
+script = ExtResource("2_r2uxe")
+pivot = NodePath("Marker3D")
+rotating_nodes = [NodePath("carousel_spin")]
+
+[node name="Marker3D" type="Marker3D" parent="." index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.44154, 0)

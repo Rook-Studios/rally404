@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3 uid="uid://bn0ol4yi1akrh"]
+
+[ext_resource type="Shader" path="res://resources/glitch_2.gdshader" id="1_5etpu"]
+[ext_resource type="Texture2D" uid="uid://crf4ctbkpwpen" path="res://assets/glitch-rock.png" id="2_glqiw"]
+
+[resource]
+render_priority = 1
+shader = ExtResource("1_5etpu")
+shader_parameter/shake_power = 0.3
+shader_parameter/shake_rate = 0.33
+shader_parameter/shake_speed = 3.0
+shader_parameter/shake_block_size = 2.0
+shader_parameter/chroma_offset = 0.3
+shader_parameter/brightness_offset = 1.6
+shader_parameter/glitch_alpha = 0.3
+shader_parameter/idle_alpha = 0.4
+shader_parameter/albedo_texture = ExtResource("2_glqiw")

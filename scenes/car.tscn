@@ -1,0 +1,371 @@
+[gd_scene load_steps=27 format=3 uid="uid://4ewgs8gmvokw"]
+
+[ext_resource type="Material" uid="uid://t0iy4tpicqis" path="res://resources/smoke-material.tres" id="1_nlt8p"]
+[ext_resource type="Script" path="res://scripts/car.gd" id="1_tmhto"]
+[ext_resource type="Texture2D" uid="uid://bj4ajfhi757m2" path="res://assets/car-a.png" id="2_i87q7"]
+[ext_resource type="Texture2D" uid="uid://xne46ijx6oj4" path="res://assets/car-b.png" id="3_7at1b"]
+[ext_resource type="Texture2D" uid="uid://domdvquhy8csy" path="res://assets/test assets/test_sparks_sheet.png" id="4_2ydol"]
+[ext_resource type="Texture2D" uid="uid://ccbqwsupjpsfm" path="res://assets/wind_sheet.png" id="4_rxjft"]
+[ext_resource type="AudioStream" uid="uid://bav6telgq4ajb" path="res://assets/drift.ogg" id="5_atiye"]
+[ext_resource type="Script" path="res://scripts/camera_3d.gd" id="5_tkjpl"]
+[ext_resource type="Texture2D" uid="uid://d1u22hnxvcsts" path="res://assets/test assets/test-shadow.png" id="7_jpulj"]
+[ext_resource type="AudioStream" uid="uid://bbxdi3wi4qoay" path="res://assets/engine_sound_c.wav" id="7_tpvuu"]
+[ext_resource type="AudioStream" uid="uid://blffa5a5ynsot" path="res://assets/beep.wav" id="8_p0y5p"]
+[ext_resource type="AudioStream" uid="uid://qinismu4dgf0" path="res://assets/boost.mp3" id="9_s5lip"]
+[ext_resource type="FontFile" uid="uid://dykmubdruve0q" path="res://resources/newer-super-mario-bros-ds.otf" id="12_ymt8v"]
+[ext_resource type="Script" path="res://scripts/debug_label.gd" id="14_1v7i6"]
+
+[sub_resource type="Animation" id="Animation_la4us"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_7i7hp"]
+resource_name = "drive"
+length = 0.25
+loop_mode = 1
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0j06j"]
+_data = {
+"RESET": SubResource("Animation_la4us"),
+"drive": SubResource("Animation_7i7hp")
+}
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_tkems"]
+radius = 0.839224
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_p5cbi"]
+radius = 1.8037
+
+[sub_resource type="Animation" id="Animation_xeslk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:pixel_size")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.01]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_14npq"]
+resource_name = "blow"
+length = 0.7
+loop_mode = 1
+step = 0.175
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.168627), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:pixel_size")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.366667, 0.633333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.01, 0.011, 0.01]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.175, 0.35, 0.525),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xqi7b"]
+_data = {
+"RESET": SubResource("Animation_xeslk"),
+"blow": SubResource("Animation_14npq")
+}
+
+[sub_resource type="QuadMesh" id="QuadMesh_kbvxo"]
+material = ExtResource("1_nlt8p")
+size = Vector2(0.8, 0.8)
+orientation = 0
+
+[sub_resource type="Animation" id="Animation_s323s"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_ogttq"]
+resource_name = "flicker"
+length = 0.2
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2qgyi"]
+_data = {
+"RESET": SubResource("Animation_s323s"),
+"flicker": SubResource("Animation_ogttq")
+}
+
+[node name="CarBody" type="RigidBody3D" groups=["player", "trees"]]
+collision_mask = 2
+mass = 80.0
+gravity_scale = 25.0
+continuous_cd = true
+contact_monitor = true
+linear_damp = 2.5
+angular_damp = 5.0
+script = ExtResource("1_tmhto")
+mini_boost_threshold = 0.85
+super_boost_threshold = 1.7
+ultra_boost_threshold = 2.45
+drift_volume = 6.0
+
+[node name="CarSprite" type="Sprite3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, -0.276907, 0)
+offset = Vector2(0, -10)
+texture_filter = 0
+texture = ExtResource("2_i87q7")
+hframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CarSprite"]
+libraries = {
+"": SubResource("AnimationLibrary_0j06j")
+}
+
+[node name="CarSprite2" type="Sprite3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.0268888, -0.276907, 0)
+offset = Vector2(0, -10)
+texture_filter = 0
+texture = ExtResource("3_7at1b")
+
+[node name="CarCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0417218, 0.350866, -0.0178781)
+shape = SubResource("SphereShape3D_tkems")
+
+[node name="CarArea" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.322584, 0)
+collision_mask = 3
+
+[node name="CarAreaCol" type="CollisionShape3D" parent="CarArea"]
+shape = SubResource("SphereShape3D_p5cbi")
+
+[node name="GroundCheckFront" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0.315801, 0)
+target_position = Vector3(0, -3, 0)
+collision_mask = 2
+collide_with_areas = true
+
+[node name="GroundCheckRear" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0.315801, 0)
+target_position = Vector3(0, -3, 0)
+collision_mask = 2
+collide_with_areas = true
+
+[node name="WindSprite" type="Sprite3D" parent="."]
+transform = Transform3D(-1.31134e-07, 0, -3, 0, 2.5, 0, 3, 0, -1.31134e-07, 0, -0.410361, -5.7282)
+texture = ExtResource("4_rxjft")
+hframes = 2
+vframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="WindSprite"]
+libraries = {
+"": SubResource("AnimationLibrary_xqi7b")
+}
+
+[node name="Particles" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.62176, 0)
+
+[node name="SmokeRight" type="CPUParticles3D" parent="Particles"]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -0.75, 0, 1.8)
+amount = 5
+lifetime = 0.2
+mesh = SubResource("QuadMesh_kbvxo")
+emission_shape = 3
+emission_box_extents = Vector3(0.2, 0.2, 0.2)
+
+[node name="SmokeLeft" type="CPUParticles3D" parent="Particles"]
+transform = Transform3D(1, 0, -1.74846e-07, 0, 1, 0, 1.74846e-07, 0, 1, -0.75, 0, -1.8)
+amount = 5
+lifetime = 0.2
+mesh = SubResource("QuadMesh_kbvxo")
+emission_shape = 3
+emission_box_extents = Vector3(0.2, 0.2, 0.2)
+
+[node name="SparksRight" type="Sprite3D" parent="Particles"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -0.85, -0.132494, 1.8)
+visible = false
+pixel_size = 0.005
+texture = ExtResource("4_2ydol")
+hframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Particles/SparksRight"]
+libraries = {
+"": SubResource("AnimationLibrary_2qgyi")
+}
+
+[node name="SparksLeft" type="Sprite3D" parent="Particles"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -0.85, -0.132494, -1.8)
+visible = false
+pixel_size = 0.005
+texture = ExtResource("4_2ydol")
+hframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Particles/SparksLeft"]
+libraries = {
+"": SubResource("AnimationLibrary_2qgyi")
+}
+
+[node name="EngineSound" type="AudioStreamPlayer3D" parent="."]
+process_mode = 1
+stream = ExtResource("7_tpvuu")
+attenuation_model = 3
+volume_db = 16.0
+max_db = 6.0
+autoplay = true
+bus = &"SFX"
+
+[node name="DriftSound" type="AudioStreamPlayer3D" parent="."]
+process_mode = 1
+stream = ExtResource("5_atiye")
+volume_db = 12.0
+bus = &"SFX"
+
+[node name="BoostSound" type="AudioStreamPlayer3D" parent="."]
+process_mode = 1
+stream = ExtResource("9_s5lip")
+volume_db = 6.0
+pitch_scale = 0.8
+bus = &"SFX"
+
+[node name="TestSound" type="AudioStreamPlayer3D" parent="."]
+process_mode = 1
+stream = ExtResource("8_p0y5p")
+bus = &"SFX"
+
+[node name="Camera3D" type="Camera3D" parent="."]
+current = true
+fov = 80.0
+script = ExtResource("5_tkjpl")
+level_1_fov = 90.0
+level_2_fov = 105.0
+level_3_fov = 120.0
+
+[node name="ShadowSprite" type="Sprite3D" parent="."]
+transform = Transform3D(3, 0, 0, 0, -1.31134e-07, -3, 0, 3, -1.31134e-07, 0, 2.5, 0)
+modulate = Color(1, 1, 1, 0.392157)
+texture = ExtResource("7_jpulj")
+
+[node name="ShadowRaycast" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.315801, 0)
+target_position = Vector3(0, -5, 0)
+collision_mask = 2
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -1.0454, 0.240067, -3.33018)
+light_color = Color(1, 0.6375, 0.25, 1)
+light_energy = 24.0
+spot_range = 128.0
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -1.0454, 0.240067, 2.77717)
+light_color = Color(1, 0.6375, 0.25, 1)
+light_energy = 24.0
+spot_range = 128.0
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 2.61039, 0)
+visible = false
+pixel_size = 0.01
+billboard = 1
+text = "Press Enter to Start"
+font = ExtResource("12_ymt8v")
+font_size = 128
+outline_size = 127
+script = ExtResource("14_1v7i6")
+
+[connection signal="body_entered" from="CarArea" to="." method="_on_car_area_body_entered"]

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://d0o7gyou335n8"]
+
+[ext_resource type="PackedScene" uid="uid://dsyrsokb3w657" path="res://assets/tires.glb" id="1_hdbbm"]
+
+[node name="tires" instance=ExtResource("1_hdbbm")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)

@@ -1,0 +1,77 @@
+[gd_scene load_steps=10 format=3 uid="uid://kw2xm3uo0rjd"]
+
+[ext_resource type="Script" path="res://scripts/leaf_storm.gd" id="1_x4xwb"]
+[ext_resource type="Material" uid="uid://crbnlgh5kuwl" path="res://resources/leaf_storm_orange.tres" id="2_nstw5"]
+[ext_resource type="Material" uid="uid://c4tibhlbmsg6n" path="res://resources/leaf_storm_red.tres" id="3_as7wy"]
+[ext_resource type="Texture2D" uid="uid://c0t6vjuqe1bot" path="res://assets/test assets/icon.svg" id="3_th3fh"]
+[ext_resource type="AudioStream" uid="uid://c2vetxnmyyoay" path="res://assets/wind.mp3" id="4_nrftb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vbbjs"]
+size = Vector3(8, 5, 8)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_kllyw"]
+lifetime_randomness = 0.6
+emission_shape = 3
+emission_box_extents = Vector3(4, 2, 4)
+direction = Vector3(0, 1, 0)
+spread = 98.33
+initial_velocity_min = 1.5
+initial_velocity_max = 2.5
+angular_velocity_min = 2.0
+angular_velocity_max = 5.0
+gravity = Vector3(0.5, -3, -1)
+linear_accel_min = -1.0
+linear_accel_max = 1.0
+scale_min = 8.5
+scale_max = 11.5
+
+[sub_resource type="QuadMesh" id="QuadMesh_3ytxa"]
+material = ExtResource("2_nstw5")
+size = Vector2(10, 10)
+
+[sub_resource type="QuadMesh" id="QuadMesh_0g5jt"]
+material = ExtResource("3_as7wy")
+size = Vector2(10, 10)
+
+[node name="leaf_storm" type="Area3D" node_paths=PackedStringArray("p1", "p2", "sound")]
+script = ExtResource("1_x4xwb")
+p1 = NodePath("GPUParticles3D")
+p2 = NodePath("GPUParticles3D2")
+sound = NodePath("AudioStreamPlayer3D")
+fog_strength = 0.7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.999924, -0.0104655, 0.00655652, 0.0105029, 0.999929, -0.00569331, -0.00649646, 0.00576176, 0.999962, 0, 0, 0)
+shape = SubResource("BoxShape3D_vbbjs")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="."]
+process_mode = 1
+emitting = false
+amount = 2000
+speed_scale = 0.8
+randomness = 0.6
+fixed_fps = 0
+process_material = SubResource("ParticleProcessMaterial_kllyw")
+draw_pass_1 = SubResource("QuadMesh_3ytxa")
+
+[node name="GPUParticles3D2" type="GPUParticles3D" parent="."]
+process_mode = 1
+emitting = false
+amount = 2000
+speed_scale = 0.8
+randomness = 0.6
+fixed_fps = 0
+process_material = SubResource("ParticleProcessMaterial_kllyw")
+draw_pass_1 = SubResource("QuadMesh_0g5jt")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("4_nrftb")
+volume_db = -24.0
+unit_size = 40.0
+max_db = 6.0
+parameters/looping = true
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(6.55024, 0, 0, 0, 0.0051073, -1.00806, 0, 6.80521, 0.000756548, 0, 0, 0)
+modulate = Color(1, 1, 1, 0.588235)
+texture = ExtResource("3_th3fh")

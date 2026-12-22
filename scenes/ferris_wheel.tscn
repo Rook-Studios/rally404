@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://b2osmlf0maya0"]
+
+[ext_resource type="PackedScene" uid="uid://b5outjtsdsvf8" path="res://assets/cc-ferris-wheel.glb" id="1_6s7an"]
+[ext_resource type="Script" path="res://scripts/ferris_wheel.gd" id="2_5h18v"]
+
+[node name="cc-ferris-wheel" node_paths=PackedStringArray("wheel_visual", "seats") instance=ExtResource("1_6s7an")]
+script = ExtResource("2_5h18v")
+wheel_visual = NodePath("fw_main")
+seats = [NodePath("fw_seats_003"), NodePath("fw_seats_001"), NodePath("fw_seats_003"), NodePath("fw_seats_004"), NodePath("fw_seats_005"), NodePath("fw_seats_006")]

@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://biemjeeoqdko3"]
+
+[ext_resource type="PackedScene" uid="uid://137l84m76kfy" path="res://assets/rock.glb" id="1_ays4g"]
+[ext_resource type="Script" path="res://scripts/tree_s.gd" id="2_614we"]
+
+[node name="rock" instance=ExtResource("1_ays4g")]
+script = ExtResource("2_614we")
+
+[node name="StaticBody3D" parent="mesh" index="0"]
+collision_layer = 2

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bex7j1wj3tejc"]
+
+[ext_resource type="PackedScene" uid="uid://wyomudj0f8ik" path="res://assets/cc-air-balloon-blue.glb" id="1_6svy1"]
+
+[node name="cc-air-balloon-blue" instance=ExtResource("1_6svy1")]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0)

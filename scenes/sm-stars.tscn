@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://ennu5sy8h37i"]
+
+[ext_resource type="PackedScene" uid="uid://b8ylp8a3erhlj" path="res://assets/sm-stars.glb" id="1_5o6gc"]
+
+[node name="sm-stars" instance=ExtResource("1_5o6gc")]
+transform = Transform3D(7.5, 0, 0, 0, 7.5, 0, 0, 0, 7.5, 0, 0, 0)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.12733, 1.30066, 0.290509)
+light_color = Color(1, 0.91, 0.4, 1)
+light_energy = 32.0
+light_specular = 2.601
+light_bake_mode = 1
+omni_range = 150.0
+omni_attenuation = 0.9

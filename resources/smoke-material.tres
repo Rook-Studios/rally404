@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://t0iy4tpicqis"]
+
+[ext_resource type="Texture2D" uid="uid://de3j1x7tryed3" path="res://assets/test assets/test-smoke.png" id="1_h5yux"]
+
+[resource]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+albedo_texture = ExtResource("1_h5yux")

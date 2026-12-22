@@ -1,0 +1,67 @@
+[gd_resource type="Theme" load_steps=15 format=3 uid="uid://dcjncgniasm7j"]
+
+[ext_resource type="FontFile" uid="uid://dykmubdruve0q" path="res://resources/newer-super-mario-bros-ds.otf" id="1_d6pte"]
+[ext_resource type="Texture2D" uid="uid://bh4tfl12n5e0b" path="res://resources/button_texture_dark.png" id="2_a756o"]
+[ext_resource type="Texture2D" uid="uid://cg6yv1t62koqq" path="res://resources/button_texture_main.png" id="3_h41ih"]
+[ext_resource type="Texture2D" uid="uid://d011sk7stsrct" path="res://assets/ui-checked.png" id="4_itgsq"]
+[ext_resource type="Texture2D" uid="uid://brmm8avibbv73" path="res://assets/ui-unchecked.png" id="5_e6xui"]
+[ext_resource type="Texture2D" uid="uid://cq68rbfh2u8pu" path="res://assets/ui-dot-small.png" id="6_nyry6"]
+[ext_resource type="Texture2D" uid="uid://q4kvwpx1psiu" path="res://assets/ui-dot-dark.png" id="7_cl42j"]
+[ext_resource type="Texture2D" uid="uid://6p85g605iq0n" path="res://assets/ui-dot-medium.png" id="8_l3op1"]
+[ext_resource type="Texture2D" uid="uid://dxlib46w4ambx" path="res://assets/ui-needle.png" id="9_dh357"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wdqv5"]
+bg_color = Color(0.05, 0.05, 0.05, 0.894118)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0x415"]
+bg_color = Color(0.0509804, 0.0509804, 0.0509804, 0.894118)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_da3po"]
+bg_color = Color(0.0509804, 0.0509804, 0.0509804, 0.894118)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uq2dq"]
+texture = ExtResource("2_a756o")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bp4s8"]
+texture = ExtResource("3_h41ih")
+
+[resource]
+default_font = ExtResource("1_d6pte")
+Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
+Button/colors/font_focus_color = Color(0.56, 0.56, 0.56, 1)
+Button/colors/font_hover_color = Color(0.560784, 0.560784, 0.560784, 1)
+Button/colors/font_hover_pressed_color = Color(0.32, 0.32, 0.32, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(0.321569, 0.321569, 0.321569, 1)
+Button/constants/align_to_largest_stylebox = 0
+Button/constants/h_separation = 0
+Button/constants/icon_max_width = 0
+Button/constants/outline_size = 56
+Button/font_sizes/font_size = 32
+Button/fonts/font = ExtResource("1_d6pte")
+Button/icons/icon = null
+Button/styles/disabled = SubResource("StyleBoxFlat_wdqv5")
+Button/styles/focus = SubResource("StyleBoxFlat_0x415")
+Button/styles/hover = SubResource("StyleBoxFlat_da3po")
+CheckBox/icons/checked = ExtResource("4_itgsq")
+CheckBox/icons/checked_disabled = null
+CheckBox/icons/unchecked = ExtResource("5_e6xui")
+HSlider/constants/center_grabber = 0
+HSlider/constants/grabber_offset = 0
+HSlider/icons/grabber = ExtResource("6_nyry6")
+HSlider/icons/grabber_disabled = ExtResource("7_cl42j")
+HSlider/icons/grabber_highlight = ExtResource("8_l3op1")
+HSlider/icons/tick = ExtResource("9_dh357")
+HSlider/styles/grabber_area = SubResource("StyleBoxTexture_uq2dq")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxTexture_bp4s8")
+HSlider/styles/slider = null
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0.835294)
+Label/constants/line_spacing = 3
+Label/constants/outline_size = 32
+Label/constants/shadow_offset_x = 0
+Label/constants/shadow_offset_y = 12
+Label/font_sizes/font_size = 96
+Label/fonts/font = ExtResource("1_d6pte")

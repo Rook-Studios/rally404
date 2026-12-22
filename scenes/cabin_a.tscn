@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://ct5558wa73fnv"]
+
+[ext_resource type="PackedScene" uid="uid://b80rwd1r7s7k8" path="res://assets/sm-cabin-a.glb" id="1_ce8gs"]
+
+[node name="sm-cabin-a" instance=ExtResource("1_ce8gs")]
+
+[node name="mesh" parent="." index="0"]
+transform = Transform3D(3, 0, 0, 0, 1.802, 0, 0, 0, 3.752, 0, 0, 0)

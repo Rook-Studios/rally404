@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://cal8x5taqbdbv"]
+
+[ext_resource type="Script" path="res://scripts/spring.gd" id="1_gurum"]
+[ext_resource type="Texture2D" uid="uid://c0t6vjuqe1bot" path="res://assets/test assets/icon.svg" id="2_wk7gx"]
+[ext_resource type="PackedScene" uid="uid://vboo5qbkcbl" path="res://assets/cc-spring.glb" id="3_7nhpy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ysmmy"]
+
+[node name="cc-spring" type="Node3D"]
+transform = Transform3D(24.3743, 0, 0, 0, 24.3743, 0, 0, 0, 24.3743, 0, 0, 0)
+script = ExtResource("1_gurum")
+jump_strength = 400.0
+add_instead_of_set = true
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("BoxShape3D_ysmmy")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, -0.338084, 0)
+visible = false
+texture = ExtResource("2_wk7gx")
+
+[node name="cc-spring" parent="." instance=ExtResource("3_7nhpy")]
+transform = Transform3D(0.3, 0, 0, 0, 0.2, 0, 0, 0, 0.3, 0, -0.372283, 0)
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

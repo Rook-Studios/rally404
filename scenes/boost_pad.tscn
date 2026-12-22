@@ -1,0 +1,68 @@
+[gd_scene load_steps=7 format=3 uid="uid://cjrp2mvo0awy"]
+
+[ext_resource type="Script" path="res://scripts/leaf_pile.gd" id="1_srnxx"]
+[ext_resource type="Texture2D" uid="uid://bblq255gqikri" path="res://assets/boost.png" id="2_3xoyb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bxyg4"]
+size = Vector3(8.42015, 1.67279, 5.02774)
+
+[sub_resource type="Animation" id="Animation_57tli"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_wrh1j"]
+resource_name = "flicker"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.33, 0.66),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cry5c"]
+_data = {
+"RESET": SubResource("Animation_57tli"),
+"flicker": SubResource("Animation_wrh1j")
+}
+
+[node name="boost" type="Area3D" groups=["boost"]]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+script = ExtResource("1_srnxx")
+cooldown_duration = 0.01
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00471392, 0.336395, -0.0670414)
+shape = SubResource("BoxShape3D_bxyg4")
+
+[node name="sprite_flat" type="Sprite3D" parent="."]
+transform = Transform3D(-1.72518, 9.04921e-08, 0, 6.59256e-15, 4.52461e-08, -1.72518, -1.5082e-07, -1.03511, -7.54101e-08, 0, -0.549733, 0)
+shaded = true
+texture = ExtResource("2_3xoyb")
+hframes = 2
+vframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="sprite_flat"]
+libraries = {
+"": SubResource("AnimationLibrary_cry5c")
+}
+speed_scale = 3.0
+
+[node name="cooldown" type="Timer" parent="."]

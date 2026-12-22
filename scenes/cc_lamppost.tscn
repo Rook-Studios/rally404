@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://bwxk52qhwos0n"]
+
+[ext_resource type="PackedScene" uid="uid://cmirywhcykuft" path="res://assets/cc-lamppost.glb" id="1_4ac2g"]
+
+[node name="cc-lamppost" instance=ExtResource("1_4ac2g")]

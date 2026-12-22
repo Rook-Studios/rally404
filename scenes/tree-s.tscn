@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://dkep5bkxxjh7w"]
+
+[ext_resource type="PackedScene" uid="uid://buridu5fiu6ki" path="res://assets/tree.glb" id="1_f5j7o"]
+[ext_resource type="Script" path="res://scripts/tree_s.gd" id="2_eqos2"]
+[ext_resource type="Material" uid="uid://bn0ol4yi1akrh" path="res://resources/glitch-r.tres" id="3_thaux"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ci2c7"]
+radius = 0.231381
+height = 2.52049
+
+[node name="tree" instance=ExtResource("1_f5j7o")]
+transform = Transform3D(7, 0, 0, 0, 7, 0, 0, 0, 7, 0, 0, 0)
+script = ExtResource("2_eqos2")
+glitch_material = ExtResource("3_thaux")
+
+[node name="StaticBody3D" parent="mesh" index="0"]
+collision_layer = 2
+
+[node name="CollisionShape3D" parent="mesh/StaticBody3D" index="0"]
+transform = Transform3D(0.14522, -0.985754, 0.0593959, 0.969552, 0.158874, 0.130447, -0.197179, 0.0552056, 0.685168, 1.2847, -0.463153, -0.0166162)
+shape = SubResource("CapsuleShape3D_ci2c7")

@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://gig88m8rowsy"]
+
+[ext_resource type="PackedScene" uid="uid://caojb76nt6oy8" path="res://assets/pole-right.glb" id="1_21rvv"]
+
+[node name="pole-right" instance=ExtResource("1_21rvv")]
+transform = Transform3D(7, 0, 0, 0, 7, 0, 0, 0, 7, 0, 0, 0)
+
+[node name="StaticBody3D" parent="mesh" index="0"]
+collision_layer = 2

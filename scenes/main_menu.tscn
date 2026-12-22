@@ -1,0 +1,280 @@
+[gd_scene load_steps=17 format=3 uid="uid://xo5uwvjs8per"]
+
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_iiara"]
+[ext_resource type="Theme" uid="uid://clrxb68adsstb" path="res://resources/ui-main.tres" id="2_lwj5s"]
+[ext_resource type="AudioStream" uid="uid://blffa5a5ynsot" path="res://assets/beep.wav" id="3_0wvu0"]
+[ext_resource type="PackedScene" uid="uid://c56xxcmv42dy5" path="res://scenes/music_manager.tscn" id="3_bf8vi"]
+[ext_resource type="PackedScene" uid="uid://5b2h8dniqsva" path="res://scenes/autumn_forest-flyover.tscn" id="3_n4crt"]
+[ext_resource type="Texture2D" uid="uid://bpo204e6y4r24" path="res://assets/ui-checker.png" id="4_axya4"]
+[ext_resource type="Material" uid="uid://k84vhr0ww8di" path="res://resources/crunchy.tres" id="4_tpc5m"]
+[ext_resource type="PackedScene" uid="uid://ceywgxeeu88yn" path="res://scenes/autumn_forest.tscn" id="5"]
+[ext_resource type="Texture2D" uid="uid://bu10gdfigx8ph" path="res://resources/logo-border.png" id="5_373se"]
+[ext_resource type="Texture2D" uid="uid://b0ncohdk2x1po" path="res://resources/studio-logo.png" id="7_aj5i1"]
+[ext_resource type="Script" path="res://scripts/ui-button.gd" id="8_7hwuw"]
+[ext_resource type="PackedScene" uid="uid://b1fuhyprrmuee" path="res://scenes/options_menu.tscn" id="8_pweas"]
+[ext_resource type="PackedScene" uid="uid://1vhnwhip5hkj" path="res://scenes/demo.tscn" id="13_wo1th"]
+
+[sub_resource type="Animation" id="Animation_vfdh1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_u0a1s"]
+resource_name = "fade"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7oixb"]
+_data = {
+"RESET": SubResource("Animation_vfdh1"),
+"fade": SubResource("Animation_u0a1s")
+}
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_iiara")
+demo_time = 25.0
+level1 = ExtResource("5")
+audio = ExtResource("3_bf8vi")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.513726)
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_axya4")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+handle_input_locally = false
+size = Vector2i(1920, 1080)
+render_target_update_mode = 0
+
+[node name="autumn_forest" parent="SubViewportContainer/SubViewport" instance=ExtResource("3_n4crt")]
+
+[node name="ShaderRect" type="ColorRect" parent="."]
+material = ExtResource("4_tpc5m")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 230.0
+offset_top = 277.0
+offset_right = 230.0
+offset_bottom = 277.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="HBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -653.5
+offset_top = -101.0
+offset_right = 653.5
+offset_bottom = 101.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ButtonOptions" type="Button" parent="Panel/VBoxContainer" groups=["main_menu_buttons"]]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_neighbor_left = NodePath("../ButtonQuit")
+focus_neighbor_top = NodePath("../ButtonQuit")
+focus_neighbor_right = NodePath("../ButtonStart")
+focus_neighbor_bottom = NodePath("../ButtonStart")
+focus_next = NodePath("../ButtonStart")
+focus_previous = NodePath("../ButtonQuit")
+theme = ExtResource("2_lwj5s")
+theme_override_colors/font_hover_pressed_color = Color(0.318297, 0.335892, 0.349964, 1)
+theme_override_colors/font_hover_color = Color(0.376471, 0.396078, 0.411765, 1)
+theme_override_colors/font_focus_color = Color(0.376471, 0.396078, 0.411765, 1)
+theme_override_font_sizes/font_size = 48
+text = "Options"
+script = ExtResource("8_7hwuw")
+outline_color = Color(0, 0, 0, 1)
+
+[node name="VSeparator" type="VSeparator" parent="Panel/VBoxContainer"]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+
+[node name="ButtonStart" type="Button" parent="Panel/VBoxContainer" groups=["main_menu_buttons"]]
+custom_minimum_size = Vector2(372, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+focus_neighbor_left = NodePath("../ButtonOptions")
+focus_neighbor_top = NodePath("../ButtonOptions")
+focus_neighbor_right = NodePath("../ButtonQuit")
+focus_neighbor_bottom = NodePath("../ButtonQuit")
+focus_next = NodePath("../ButtonQuit")
+focus_previous = NodePath("../ButtonOptions")
+theme = ExtResource("2_lwj5s")
+theme_override_colors/font_hover_pressed_color = Color(0.586133, 0.441308, 0.0711234, 1)
+theme_override_colors/font_hover_color = Color(0.85098, 0.647059, 0.129412, 1)
+theme_override_colors/font_pressed_color = Color(0.584314, 0.443137, 0.0705882, 1)
+theme_override_colors/font_focus_color = Color(0.85098, 0.647059, 0.129412, 1)
+theme_override_constants/outline_size = 64
+theme_override_font_sizes/font_size = 72
+text = "Start Game"
+script = ExtResource("8_7hwuw")
+outline_color = Color(0, 0, 0, 1)
+
+[node name="VSeparator2" type="VSeparator" parent="Panel/VBoxContainer"]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+
+[node name="ButtonQuit" type="Button" parent="Panel/VBoxContainer" groups=["main_menu_buttons"]]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_neighbor_left = NodePath("../ButtonStart")
+focus_neighbor_top = NodePath("../ButtonStart")
+focus_neighbor_right = NodePath("../ButtonOptions")
+focus_neighbor_bottom = NodePath("../ButtonOptions")
+focus_next = NodePath("../ButtonOptions")
+focus_previous = NodePath("../ButtonStart")
+theme = ExtResource("2_lwj5s")
+theme_override_colors/font_hover_pressed_color = Color(0.422417, 0.207123, 0.0522092, 1)
+theme_override_colors/font_hover_color = Color(0.501961, 0.25098, 0.0705882, 1)
+theme_override_colors/font_focus_color = Color(0.501961, 0.25098, 0.0705882, 1)
+theme_override_font_sizes/font_size = 48
+text = "Quit Game"
+script = ExtResource("8_7hwuw")
+outline_color = Color(0, 0, 0, 1)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_0wvu0")
+volume_db = -18.0
+pitch_scale = 2.0
+bus = &"SFX"
+
+[node name="logo" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 44.0
+offset_right = 847.0
+offset_bottom = 556.0
+scale = Vector2(1.34401, 1.34401)
+texture = ExtResource("5_373se")
+
+[node name="studio" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 11.0
+offset_top = 3.0
+offset_right = 523.0
+offset_bottom = 515.0
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("7_aj5i1")
+
+[node name="studio_text" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 128.0
+offset_top = 61.0
+offset_right = 696.0
+offset_bottom = 148.0
+theme = ExtResource("2_lwj5s")
+theme_override_constants/outline_size = 42
+theme_override_font_sizes/font_size = 32
+text = "Rook Studios 2025"
+
+[node name="DemoLayer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="demo" parent="DemoLayer" instance=ExtResource("13_wo1th")]
+layout_mode = 1
+video_paths = ["res://assets/track1high.ogv"]
+
+[node name="FadeRect" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="FadeRect"]
+libraries = {
+"": SubResource("AnimationLibrary_7oixb")
+}
+
+[node name="OptionsMenu" parent="." instance=ExtResource("8_pweas")]
+layout_mode = 1
+
+[connection signal="pressed" from="Panel/VBoxContainer/ButtonOptions" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/ButtonStart" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/ButtonQuit" to="." method="_on_quit_pressed"]

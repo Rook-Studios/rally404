@@ -1,0 +1,351 @@
+[gd_scene load_steps=29 format=3 uid="uid://cvrbx02ydqfh6"]
+
+[ext_resource type="Theme" uid="uid://clrxb68adsstb" path="res://resources/ui-main.tres" id="1_j4cb4"]
+[ext_resource type="Script" path="res://scripts/level_select.gd" id="1_r01sp"]
+[ext_resource type="PackedScene" uid="uid://ceywgxeeu88yn" path="res://scenes/autumn_forest.tscn" id="2_66my1"]
+[ext_resource type="PackedScene" uid="uid://c7dqgj27d4yg2" path="res://scenes/tutorial_track.tscn" id="2_dbpfp"]
+[ext_resource type="Theme" uid="uid://8o1834vjbrw1" path="res://resources/ui-autumn.tres" id="2_yhk6k"]
+[ext_resource type="PackedScene" uid="uid://5b2h8dniqsva" path="res://scenes/autumn_forest-flyover.tscn" id="3_7xbv6"]
+[ext_resource type="PackedScene" uid="uid://hxyewh2rfbcb" path="res://scenes/snowy_mountain.tscn" id="4_akjq4"]
+[ext_resource type="Texture2D" uid="uid://c8s6qfqs644i" path="res://assets/ui-background.png" id="4_tomk4"]
+[ext_resource type="Texture2D" uid="uid://i1xtwi7qdeph" path="res://assets/minimap-sprite-tt.png" id="5_0othm"]
+[ext_resource type="PackedScene" uid="uid://ds2vvjus6hrqg" path="res://scenes/cloud_carnival.tscn" id="5_nyaav"]
+[ext_resource type="Texture2D" uid="uid://diyau3v75pjhy" path="res://assets/minimap-sprite.png" id="6_3rvfm"]
+[ext_resource type="Texture2D" uid="uid://cu365octtxjli" path="res://assets/minimap-sprite-sm-menu.png" id="7_00d1r"]
+[ext_resource type="Texture2D" uid="uid://bpo204e6y4r24" path="res://assets/ui-checker.png" id="7_vg1x2"]
+[ext_resource type="Texture2D" uid="uid://rw73vnur8w1x" path="res://assets/minimap_sprite-cc-menu.png" id="9_01p3d"]
+[ext_resource type="Theme" uid="uid://dcjncgniasm7j" path="res://resources/ui-disabled.tres" id="9_jcvyl"]
+[ext_resource type="Theme" uid="uid://5p0oscaeeplw" path="res://resources/ui-grassy.tres" id="11_dumqb"]
+[ext_resource type="Theme" uid="uid://b3ifcwqxo82rt" path="res://resources/ui-snowy.tres" id="12_o5nvw"]
+[ext_resource type="Texture2D" uid="uid://bvoo0lnbxt3t3" path="res://resources/medal-bronze.png" id="12_x132m"]
+[ext_resource type="Script" path="res://scripts/ui-button.gd" id="13_5wana"]
+[ext_resource type="Texture2D" uid="uid://d0wbpnx52g6ux" path="res://resources/medal-silver.png" id="13_jdkkr"]
+[ext_resource type="Texture2D" uid="uid://d4bs3yvjpkl05" path="res://resources/medal-gold.png" id="14_ydp8i"]
+[ext_resource type="Theme" uid="uid://qqjkbirvqc3l" path="res://resources/ui-carnival.tres" id="15_5dy8l"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gpwv6"]
+texture = ExtResource("7_vg1x2")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_bo4pp"]
+thickness = 20
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rld1d"]
+texture = ExtResource("7_vg1x2")
+
+[sub_resource type="Animation" id="Animation_vfdh1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_u0a1s"]
+resource_name = "fade"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7oixb"]
+_data = {
+"RESET": SubResource("Animation_vfdh1"),
+"fade": SubResource("Animation_u0a1s")
+}
+
+[node name="LevelSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_r01sp")
+level1 = ExtResource("2_dbpfp")
+level2 = ExtResource("2_66my1")
+level3 = ExtResource("4_akjq4")
+level4 = ExtResource("5_nyaav")
+tutorial_map_texture = ExtResource("5_0othm")
+forest_map_texture = ExtResource("6_3rvfm")
+mountain_map_texture = ExtResource("7_00d1r")
+carnival_map_texture = ExtResource("9_01p3d")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_tomk4")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.705882)
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -296.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_gpwv6")
+
+[node name="Panel2" type="Panel" parent="Panel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxLine_bo4pp")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -159.5
+offset_top = -70.0
+offset_right = 159.5
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(721, 78)
+
+[node name="Button" type="Button" parent="Panel/HBoxContainer" groups=["buttons"]]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("11_dumqb")
+theme_override_constants/outline_size = 48
+text = "Startup
+Circuit"
+script = ExtResource("13_5wana")
+
+[node name="VSeparator" type="VSeparator" parent="Panel/HBoxContainer"]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+
+[node name="Button2" type="Button" parent="Panel/HBoxContainer" groups=["buttons"]]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_yhk6k")
+theme_override_constants/outline_size = 56
+text = "Bufferwood
+Hollow"
+script = ExtResource("13_5wana")
+
+[node name="VSeparator2" type="VSeparator" parent="Panel/HBoxContainer"]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+
+[node name="Button3" type="Button" parent="Panel/HBoxContainer" groups=["buttons"]]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("12_o5nvw")
+theme_override_constants/outline_size = 56
+text = "Mt.
+Coldboot"
+script = ExtResource("13_5wana")
+
+[node name="VSeparator3" type="VSeparator" parent="Panel/HBoxContainer"]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+
+[node name="Button4" type="Button" parent="Panel/HBoxContainer" groups=["buttons"]]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("15_5dy8l")
+theme_override_constants/outline_size = 56
+text = "Cloud
+Server
+Carnival"
+script = ExtResource("13_5wana")
+
+[node name="VSeparator4" type="VSeparator" parent="Panel/HBoxContainer"]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+
+[node name="Button5" type="Button" parent="Panel/HBoxContainer" groups=["buttons"]]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("9_jcvyl")
+theme_override_constants/outline_size = 56
+theme_override_font_sizes/font_size = 28
+disabled = true
+text = "more tracks
+coming soon!"
+script = ExtResource("13_5wana")
+
+[node name="map" type="Sprite2D" parent="."]
+position = Vector2(1350, 420)
+texture = ExtResource("6_3rvfm")
+
+[node name="PreviewContainer" type="SubViewportContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 880.0
+offset_top = 63.0
+offset_right = 1780.0
+offset_bottom = 713.0
+mouse_filter = 2
+
+[node name="SubViewport" type="SubViewport" parent="PreviewContainer"]
+handle_input_locally = false
+size = Vector2i(900, 650)
+render_target_update_mode = 0
+
+[node name="autumn_forest" parent="PreviewContainer/SubViewport" instance=ExtResource("3_7xbv6")]
+
+[node name="Panel2" type="Panel" parent="."]
+layout_mode = 1
+offset_right = 241.0
+offset_bottom = 163.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_rld1d")
+
+[node name="ButtonBack" type="Button" parent="Panel2" groups=["buttons"]]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 22.0
+offset_right = 196.0
+offset_bottom = 137.0
+theme = ExtResource("1_j4cb4")
+theme_override_font_sizes/font_size = 48
+text = "Back"
+script = ExtResource("13_5wana")
+focus_scale = 1.1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 27.0
+offset_top = -348.0
+offset_right = 839.0
+offset_bottom = 195.0
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme = ExtResource("1_j4cb4")
+theme_override_constants/outline_size = 56
+theme_override_font_sizes/font_size = 78
+text = "track name"
+
+[node name="Label2" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme = ExtResource("1_j4cb4")
+theme_override_constants/outline_size = 48
+theme_override_font_sizes/font_size = 64
+text = "best lap"
+
+[node name="Label3" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme = ExtResource("1_j4cb4")
+theme_override_constants/outline_size = 48
+theme_override_font_sizes/font_size = 64
+text = "best time"
+
+[node name="MedalContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_direction = 2
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+
+[node name="MedalB" type="TextureRect" parent="VBoxContainer/MedalContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("12_x132m")
+
+[node name="MedalS" type="TextureRect" parent="VBoxContainer/MedalContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("13_jdkkr")
+
+[node name="MedalG" type="TextureRect" parent="VBoxContainer/MedalContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("14_ydp8i")
+
+[node name="VSeparator" type="VSeparator" parent="VBoxContainer/MedalContainer"]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="FadeRect" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="FadeRect"]
+libraries = {
+"": SubResource("AnimationLibrary_7oixb")
+}
+
+[connection signal="focus_entered" from="Panel/HBoxContainer/Button" to="." method="on_lvl1_focused"]
+[connection signal="mouse_entered" from="Panel/HBoxContainer/Button" to="." method="on_lvl1_focused"]
+[connection signal="pressed" from="Panel/HBoxContainer/Button" to="." method="on_lvl1_pressed"]
+[connection signal="focus_entered" from="Panel/HBoxContainer/Button2" to="." method="on_lvl2_focused"]
+[connection signal="mouse_entered" from="Panel/HBoxContainer/Button2" to="." method="on_lvl2_focused"]
+[connection signal="pressed" from="Panel/HBoxContainer/Button2" to="." method="on_lvl2_pressed"]
+[connection signal="focus_entered" from="Panel/HBoxContainer/Button3" to="." method="on_lvl3_focused"]
+[connection signal="mouse_entered" from="Panel/HBoxContainer/Button3" to="." method="on_lvl3_focused"]
+[connection signal="pressed" from="Panel/HBoxContainer/Button3" to="." method="on_lvl3_pressed"]
+[connection signal="focus_entered" from="Panel/HBoxContainer/Button4" to="." method="on_lvl4_focused"]
+[connection signal="mouse_entered" from="Panel/HBoxContainer/Button4" to="." method="on_lvl4_focused"]
+[connection signal="pressed" from="Panel/HBoxContainer/Button4" to="." method="on_lvl4_pressed"]
+[connection signal="pressed" from="Panel/HBoxContainer/Button5" to="." method="on_lvl4_pressed"]
+[connection signal="pressed" from="Panel2/ButtonBack" to="." method="on_back_pressed"]

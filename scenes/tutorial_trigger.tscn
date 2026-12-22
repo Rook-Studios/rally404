@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://b143bf4drnv17"]
+
+[ext_resource type="Script" path="res://scripts/tutorial_trigger.gd" id="1_02feo"]
+[ext_resource type="Texture2D" uid="uid://c0t6vjuqe1bot" path="res://assets/test assets/icon.svg" id="2_jc1cw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qsxw2"]
+size = Vector3(67.1497, 26.1441, 1)
+
+[node name="TutorialTrigger" type="Area3D" groups=["checkpoint"]]
+transform = Transform3D(1.35798, 0, 0, 0, 2.8512, 0, 0, 0, 1.35798, 0, 9.97053, 0)
+collision_layer = 2
+script = ExtResource("1_02feo")
+
+[node name="col" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.999996, 0, -2.98022e-08, 0, 1, 0, 2.98022e-08, 0, 0.999996, 0, 0, 0)
+shape = SubResource("BoxShape3D_qsxw2")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(52.3193, 0, 0, 0, 21.0705, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+modulate = Color(1, 0.16, 0.16, 1)
+texture = ExtResource("2_jc1cw")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

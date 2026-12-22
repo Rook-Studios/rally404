@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bsio5tap6v7xa"]
+
+[ext_resource type="PackedScene" uid="uid://y6xhn6ohxymg" path="res://assets/cc-hom-sign.glb" id="1_f2tg6"]
+
+[node name="cc-hom-sign" instance=ExtResource("1_f2tg6")]
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 0, 0, 0)

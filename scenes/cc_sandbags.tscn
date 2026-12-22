@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://crubdb1uaflud"]
+
+[ext_resource type="PackedScene" uid="uid://bw3hija4torhr" path="res://assets/cc-sandbags.glb" id="1_y8bmm"]
+
+[node name="cc-sandbags" instance=ExtResource("1_y8bmm")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)

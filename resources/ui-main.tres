@@ -1,0 +1,86 @@
+[gd_resource type="Theme" load_steps=18 format=3 uid="uid://clrxb68adsstb"]
+
+[ext_resource type="FontFile" uid="uid://dykmubdruve0q" path="res://resources/newer-super-mario-bros-ds.otf" id="1_08ucr"]
+[ext_resource type="Texture2D" uid="uid://cg6yv1t62koqq" path="res://resources/button_texture_main.png" id="2_f2i2p"]
+[ext_resource type="Texture2D" uid="uid://bh4tfl12n5e0b" path="res://resources/button_texture_dark.png" id="2_r6fga"]
+[ext_resource type="Texture2D" uid="uid://cq68rbfh2u8pu" path="res://assets/ui-dot-small.png" id="4_ckqcl"]
+[ext_resource type="Texture2D" uid="uid://d011sk7stsrct" path="res://assets/ui-checked.png" id="4_i33g1"]
+[ext_resource type="Texture2D" uid="uid://brmm8avibbv73" path="res://assets/ui-unchecked.png" id="5_augqi"]
+[ext_resource type="Texture2D" uid="uid://q4kvwpx1psiu" path="res://assets/ui-dot-dark.png" id="5_f4d65"]
+[ext_resource type="Texture2D" uid="uid://6p85g605iq0n" path="res://assets/ui-dot-medium.png" id="6_r2yvh"]
+[ext_resource type="Texture2D" uid="uid://dxlib46w4ambx" path="res://assets/ui-needle.png" id="7_8sm2f"]
+[ext_resource type="Texture2D" uid="uid://bvv4bnkh3s550" path="res://assets/preview-tutorial.png" id="10_nwu57"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wdqv5"]
+bg_color = Color(0.05, 0.05, 0.05, 0.894118)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kdgs3"]
+texture = ExtResource("2_r6fga")
+axis_stretch_horizontal = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nwsnn"]
+texture = ExtResource("2_r6fga")
+axis_stretch_horizontal = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gfnqg"]
+texture = ExtResource("2_f2i2p")
+texture_margin_left = 30.0
+texture_margin_top = 20.0
+texture_margin_right = 30.0
+texture_margin_bottom = 20.0
+axis_stretch_horizontal = 1
+region_rect = Rect2(0, 0, 512, 512)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uq2dq"]
+texture = ExtResource("2_r6fga")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bp4s8"]
+texture = ExtResource("2_f2i2p")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i7ltj"]
+texture = ExtResource("10_nwu57")
+expand_margin_top = 48.0
+expand_margin_bottom = 48.0
+
+[resource]
+default_font = ExtResource("1_08ucr")
+Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
+Button/colors/font_focus_color = Color(0.85098, 0.647059, 0.129412, 1)
+Button/colors/font_hover_color = Color(0.85098, 0.647059, 0.129412, 1)
+Button/colors/font_hover_pressed_color = Color(0.584314, 0.443137, 0.0705882, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(0.584314, 0.443137, 0.0705882, 1)
+Button/constants/align_to_largest_stylebox = 0
+Button/constants/h_separation = 0
+Button/constants/icon_max_width = 0
+Button/constants/outline_size = 56
+Button/font_sizes/font_size = 32
+Button/fonts/font = ExtResource("1_08ucr")
+Button/icons/icon = null
+Button/styles/disabled = SubResource("StyleBoxFlat_wdqv5")
+Button/styles/focus = SubResource("StyleBoxTexture_kdgs3")
+Button/styles/hover = SubResource("StyleBoxTexture_nwsnn")
+Button/styles/normal = SubResource("StyleBoxTexture_gfnqg")
+CheckBox/icons/checked = ExtResource("4_i33g1")
+CheckBox/icons/checked_disabled = null
+CheckBox/icons/unchecked = ExtResource("5_augqi")
+HSlider/constants/center_grabber = 0
+HSlider/constants/grabber_offset = 0
+HSlider/icons/grabber = ExtResource("4_ckqcl")
+HSlider/icons/grabber_disabled = ExtResource("5_f4d65")
+HSlider/icons/grabber_highlight = ExtResource("6_r2yvh")
+HSlider/icons/tick = ExtResource("7_8sm2f")
+HSlider/styles/grabber_area = SubResource("StyleBoxTexture_uq2dq")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxTexture_bp4s8")
+HSlider/styles/slider = null
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0.835294)
+Label/constants/line_spacing = 3
+Label/constants/outline_size = 32
+Label/constants/shadow_offset_x = 0
+Label/constants/shadow_offset_y = 12
+Label/font_sizes/font_size = 96
+Label/fonts/font = ExtResource("1_08ucr")
+Panel/styles/panel = SubResource("StyleBoxTexture_i7ltj")

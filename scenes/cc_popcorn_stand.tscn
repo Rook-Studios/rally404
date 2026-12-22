@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dmeo8v0f72x3v"]
+
+[ext_resource type="PackedScene" uid="uid://5r0ndj8kjcak" path="res://assets/cc-popcorn-stand.glb" id="1_x56mu"]
+
+[node name="cc-popcorn-stand" instance=ExtResource("1_x56mu")]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0)

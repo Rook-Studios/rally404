@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://b3pa3mgkk2wyl"]
+
+[ext_resource type="PackedScene" uid="uid://cjhcqdqq4lsjh" path="res://assets/track-4.glb" id="1_s75pr"]
+
+[node name="track-4" instance=ExtResource("1_s75pr")]
+
+[node name="hall_roof_a" parent="." index="8"]
+cast_shadow = 2

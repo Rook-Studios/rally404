@@ -1,0 +1,69 @@
+[gd_scene load_steps=4 format=3 uid="uid://phqlglfr6pk8"]
+
+[ext_resource type="Script" path="res://scripts/tutorial_popup.gd" id="1_njovu"]
+[ext_resource type="Theme" uid="uid://clrxb68adsstb" path="res://resources/ui-main.tres" id="1_pqg6b"]
+[ext_resource type="Theme" uid="uid://dcjncgniasm7j" path="res://resources/ui-disabled.tres" id="3_hwv53"]
+
+[node name="TutorialPopup" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_njovu")
+
+[node name="Panel" type="Panel" parent="."]
+process_mode = 3
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(400, 300)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -610.0
+offset_top = -241.0
+offset_right = 624.0
+offset_bottom = 247.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_pqg6b")
+
+[node name="Button" type="Button" parent="."]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -67.0
+offset_top = 295.0
+offset_right = 67.0
+offset_bottom = 353.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_hwv53")
+theme_override_font_sizes/font_size = 56
+text = "Dismiss"
+
+[node name="Label" type="Label" parent="."]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -610.0
+offset_top = -241.0
+offset_right = 605.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_pqg6b")
+theme_override_constants/outline_size = 32
+theme_override_font_sizes/font_size = 50
+text = "test"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

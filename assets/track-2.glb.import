@@ -1,0 +1,94 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://cs6n8ewtgqk5k"
+path="res://.godot/imported/track-2.glb-ee92e48dc18eaf51e05648206fe0845f.scn"
+
+[deps]
+
+source_file="res://assets/track-2.glb"
+dest_files=["res://.godot/imported/track-2.glb-ee92e48dc18eaf51e05648206fe0845f.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=3
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+_subresources={
+"nodes": {
+"PATH:inside_mountain": {
+"generate/physics": true,
+"physics/layer": 2,
+"physics/physics_material_override": Resource("res://resources/slippy.tres")
+},
+"PATH:inside_plain": {
+"generate/physics": true,
+"physics/layer": 2
+},
+"PATH:middle_hill": {
+"generate/physics": true,
+"physics/layer": 2,
+"physics/physics_material_override": Resource("res://resources/slippy.tres")
+},
+"PATH:outside-cliff-1": {
+"generate/physics": true,
+"physics/layer": 2,
+"physics/physics_material_override": Resource("res://resources/slippy.tres")
+},
+"PATH:outside-cliff-1_001": {
+"generate/physics": true,
+"physics/layer": 2,
+"physics/physics_material_override": Resource("res://resources/slippy.tres")
+},
+"PATH:outside-cliff-1_002": {
+"generate/physics": true,
+"physics/layer": 2,
+"physics/physics_material_override": Resource("res://resources/slippy.tres")
+},
+"PATH:outside-cliff-1_003": {
+"generate/physics": true,
+"physics/layer": 2,
+"physics/physics_material_override": Resource("res://resources/slippy.tres")
+},
+"PATH:outside-cliff-1_004": {
+"generate/physics": true,
+"physics/layer": 2,
+"physics/physics_material_override": Resource("res://resources/slippy.tres")
+},
+"PATH:ramp-bottom": {
+"generate/physics": true,
+"physics/layer": 2
+},
+"PATH:road_branch_e": {
+"generate/physics": true,
+"physics/layer": 2
+},
+"PATH:road_branch_s": {
+"generate/physics": true,
+"physics/layer": 2
+},
+"PATH:road_main": {
+"generate/physics": true,
+"physics/layer": 2
+}
+}
+}
+gltf/naming_version=1
+gltf/embedded_image_handling=1

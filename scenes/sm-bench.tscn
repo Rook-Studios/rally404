@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dqlsxclas8udw"]
+
+[ext_resource type="PackedScene" uid="uid://cip3oaxavvr56" path="res://assets/sm-bench.glb" id="1_qin0x"]
+
+[node name="sm-bench" instance=ExtResource("1_qin0x")]
+transform = Transform3D(7, 0, 0, 0, 7, 0, 0, 0, 7, 0, 0, 0)
